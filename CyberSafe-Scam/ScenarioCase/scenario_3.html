@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CyberSafe Lab - Scenario Analysis</title>
+
+    <style>
+        :root {
+            --bg: #f3f1f6;
+            --card: #ffffff;
+            --text: #1d1b22;
+            --muted: #5d5866;
+            --purple: #5b2a86;
+            --line: #cfc9d8;
+            --band: #ece4f5;
+            --note: #fff0c9;
+            --error: #b00020;
+            --ok: #1a6b2f;
+        }
+
+        body.dark {
+            --bg: #17141c;
+            --card: #231f2b;
+            --text: #f1eef6;
+            --muted: #b9b2c6;
+            --purple: #c9a7ee;
+            --line: #4a4358;
+            --band: #2d2540;
+            --note: #3d3417;
+            --error: #ff8a9b;
+            --ok: #7be09a;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+        }
+
+        .skip {
+            display: block;
+            background-color: var(--band);
+            color: var(--purple);
+            font-size: 12px;
+            padding: 6px 50px;
+            position: absolute;
+            left: -9999px;
+        }
+
+        .skip:focus {
+            position: static;
+        }
+
+        header {
+            background-color: var(--card);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 36px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        nav {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 18px;
+            color: var(--purple);
+            margin-right: 8px;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        nav a.current {
+            color: var(--purple);
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        select {
+            padding: 8px 12px;
+            border: 1px solid var(--text);
+            border-radius: 4px;
+            background-color: var(--card);
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        select:focus, a:focus, button:focus, input:focus {
+            outline: 3px solid var(--purple);
+            outline-offset: 2px;
+        }
+
+        main {
+            width: 1000px;
+            margin: 20px auto;
+        }
+
+        main > a {
+            color: var(--purple);
+            font-size: 13px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 20px 0 16px 0;
+        }
+
+        .badge {
+            background-color: #ffeeb3;
+            color: #3b2f00;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 12px;
+            margin: 0 10px;
+            vertical-align: middle;
+        }
+
+        .count {
+            font-size: 14px;
+            font-weight: normal;
+            color: var(--muted);
+        }
+
+        .columns {
+            display: flex;
+            gap: 22px;
+            align-items: flex-start;
+        }
+
+        .columns > * {
+            flex: 1;
+        }
+
+        .card {
+            background-color: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 16px 20px;
+            margin-bottom: 16px;
+            box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .small {
+            font-size: 12px;
+            color: var(--muted);
+            margin: 0 0 10px 0;
+        }
+
+        .line {
+            margin: 4px 0;
+            font-size: 14px;
+        }
+
+        .body-text {
+            border-top: 1px solid var(--line);
+            margin-top: 10px;
+            padding-top: 10px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .plain-note {
+            background-color: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            padding: 8px 10px;
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 12px;
+        }
+
+        fieldset {
+            border: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        legend {
+            font-weight: bold;
+            font-size: 15px;
+            padding: 0;
+            margin-bottom: 10px;
+        }
+
+        .opt {
+            display: block;
+            margin: 8px 0;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .opt input {
+            margin-right: 8px;
+        }
+
+        .error {
+            color: var(--error);
+            font-size: 13px;
+            font-weight: bold;
+            margin: 8px 0 0 0;
+        }
+
+        #status {
+            font-weight: bold;
+            font-size: 14px;
+            margin: 0 0 12px 0;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background-color: var(--purple);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* lets a link (<a>) look exactly like a button */
+        a.btn {
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        body.dark .btn {
+            color: #17141c;
+        }
+
+        .btn:hover {
+            background-color: #3f1b61;
+        }
+
+        body.dark .btn:hover {
+            background-color: #e0c8f7;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn.outline {
+            background-color: var(--card);
+            color: var(--text);
+            border: 1px solid var(--text);
+        }
+
+        .btn.outline:hover {
+            background-color: var(--band);
+        }
+
+        .info {
+            background-color: var(--note);
+            border: 1px solid #e0c46a;
+            border-radius: 4px;
+            padding: 12px 14px;
+            font-size: 12px;
+            margin: 8px 0 16px 0;
+        }
+
+        #feedback h2 {
+            margin-top: 0;
+        }
+
+        #feedback li {
+            margin: 8px 0;
+            line-height: 1.45;
+            font-size: 15px;
+        }
+
+        .good {
+            color: var(--ok);
+            font-weight: bold;
+        }
+
+        .bad {
+            color: var(--error);
+            font-weight: bold;
+        }
+
+        #feedback .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        footer {
+            background-color: var(--band);
+            color: var(--muted);
+            font-size: 12px;
+            padding: 18px 36px;
+            margin-top: 24px;
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to main content (visible on keyboard focus)</a>
+
+    <header>
+        <nav aria-label="Main">
+            <span class="logo">CyberSafe Lab</span>
+
+            <!-- CHANGE PATH HERE (1-4): top navigation links. Replace each href="#" with your page file, e.g. href="home.html" -->
+
+            <!-- CHANGE PATH HERE (1): Home page -->
+            <a href="#">Home</a>
+
+            <!-- CHANGE PATH HERE (2): Library page -->
+            <a href="#" class="current" aria-current="page">Library</a>
+
+            <!-- CHANGE PATH HERE (3): My Progress page -->
+            <a href="#">My Progress</a>
+
+            <!-- CHANGE PATH HERE (4): About and Help page -->
+            <a href="#">About and Help</a>
+        </nav>
+
+        <select id="theme" aria-label="Theme" onchange="changeTheme()">
+            <option value="Light">Theme: Light</option>
+            <option value="Dark">Theme: Dark</option>
+        </select>
+    </header>
+
+    <main id="main">
+        <!-- CHANGE PATH HERE (5): "< Back to Library" link at the top of the page -->
+        <a href="#">&lt; Back to Library</a>
+
+        <h1>
+            <span id="title"></span>
+            <span class="badge">TRAINING EXAMPLE</span>
+            <span class="count" id="scenarioNo"></span>
+        </h1>
+
+        <div class="columns">
+
+            <article class="card" aria-label="Message to analyse">
+                <p class="small">MESSAGE (display only)</p>
+                <p class="line"><strong>From:</strong> <span id="msgFrom"></span></p>
+                <p class="line"><strong>Context:</strong> <span id="msgContext"></span></p>
+                <p class="line"><strong>Subject:</strong> <span id="msgSubject"></span></p>
+                <p class="body-text" id="msgBody"></p>
+                <p class="plain-note">Sample links and attachments are plain text. They cannot be opened, clicked or downloaded.</p>
+            </article>
+
+            <section>
+                <p id="status" aria-live="polite">Status: Not started</p>
+
+                <form id="answerForm" onsubmit="return false;">
+
+                    <fieldset class="card" aria-describedby="err1">
+                        <legend>1. Is this message Suspicious or Routine? (required)</legend>
+                        <label class="opt"><input type="radio" name="type" value="Suspicious" onchange="saveDraft()"> Suspicious</label>
+                        <label class="opt"><input type="radio" name="type" value="Routine" onchange="saveDraft()"> Routine</label>
+                        <p class="error" id="err1" hidden>Error: Choose Suspicious or Routine before submitting.</p>
+                    </fieldset>
+
+                    <fieldset class="card">
+                        <legend>2. Which cues do you notice? (optional: none is a valid answer)</legend>
+                        <div id="cueList"></div>
+                    </fieldset>
+
+                    <fieldset class="card" aria-describedby="err3">
+                        <legend>3. What is the best next step? (required)</legend>
+                        <div id="stepList"></div>
+                        <p class="error" id="err3" hidden>Error: Choose one next step before submitting.</p>
+                    </fieldset>
+
+                    <button type="button" class="btn" id="submitBtn" onclick="submitAnswer()">Submit answer</button>
+                </form>
+            </section>
+        </div>
+
+        <p class="info">Choices save automatically as a Draft (announced politely, no score yet). Submit is blocked if required choices are missing, and your draft is kept. After you submit, the form locks and feedback appears below. You can change your draft freely before submitting.</p>
+
+        <section class="card" id="feedback" hidden>
+            <h2>Feedback</h2>
+            <p id="scoreText"></p>
+            <ol id="feedbackList"></ol>
+
+            <!-- CHANGE PATH HERE (6): NIST source link. Currently points to nist.gov homepage, replace with the exact guidance page if needed -->
+            <p class="small">Source: <a href="https://www.nist.gov/" style="color: var(--purple);">NIST phishing guidance (link text)</a></p>
+
+            <div class="buttons">
+                <!-- CHANGE PATH HERE (7): next scenario page -->
+                <a class="btn" href="#">Next scenario</a>
+
+                <!-- CHANGE PATH HERE (8): Library page -->
+                <a class="btn outline" href="#">Back to Library</a>
+
+                <!-- CHANGE PATH HERE (9): My Progress page -->
+                <a class="btn outline" href="#">My Progress</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Training exercise only. All messages are fictional. This is a rule-based educational exercise, not a real scam detector or an official reporting service.
+    </footer>
+
+    <script>
+        let scenario = {
+            id: "S003",
+            title: "October e-statement ready",
+            from: "Bank Simpanan Nasional &lt;statements@bsn.example.com&gt;",
+            context: "You turned on e-statements last month.",
+            subject: "Your October e-statement is ready",
+            body: "Hello Siti Akifah, your October e-statement is now available. Sign in to the Bank Simpanan Email app to view it. We will never ask for your password or one-time codes by email or text.",
+            answer: "Routine",
+            whyType: "It matches something you asked for (e-statements), uses your name, and asks for no secrets.",
+            cues: [
+                { key: "A", text: "Mentions signing in" },
+                { key: "B", text: "Addresses you by name" },
+                { key: "C", text: "Comes from a bank" },
+                { key: "D", text: "Says a statement is available" }
+            ],
+            correctCues: ["A", "D"],
+            whyCues: "Signing in through the app (not a link) and a statement you expected are the useful cues. A name or a bank sender alone proves nothing, because scammers copy both.",
+            steps: [
+                "Reply with your account number to confirm",
+                "Open the official app yourself to view the statement",
+                "Delete it and cancel e-statements"
+            ],
+            correctStep: 1,
+            whyStep: "Going to the official app yourself is safe and needs no trust in the message."
+        };
+
+        function renderScenario() {
+            let s = scenario;
+            let form = document.getElementById("answerForm");
+            form.reset();
+
+            for (let i = 0; i < form.elements.length; i++) {
+                form.elements[i].disabled = false;
+            }
+
+            document.getElementById("err1").hidden = true;
+            document.getElementById("err3").hidden = true;
+            document.getElementById("feedback").hidden = true;
+            document.getElementById("status").innerHTML = "Status: Not started";
+            document.getElementById("title").innerHTML = s.title;
+            document.getElementById("scenarioNo").innerHTML = "Scenario " + s.id + " of 12";
+            document.getElementById("msgFrom").innerHTML = s.from;
+            document.getElementById("msgContext").innerHTML = s.context;
+            document.getElementById("msgSubject").innerHTML = s.subject;
+            document.getElementById("msgBody").innerHTML = s.body;
+
+            let cueHtml = "";
+            for (let i = 0; i < s.cues.length; i++) {
+                cueHtml += '<label class="opt"><input type="checkbox" name="cue" value="' + s.cues[i].key +
+                           '" onchange="saveDraft()"> ' + s.cues[i].key + " " + s.cues[i].text + "</label>";
+            }
+            document.getElementById("cueList").innerHTML = cueHtml;
+
+            let stepHtml = "";
+            for (let i = 0; i < s.steps.length; i++) {
+                stepHtml += '<label class="opt"><input type="radio" name="step" value="' + i +
+                            '" onchange="saveDraft()"> ' + s.steps[i] + "</label>";
+            }
+            document.getElementById("stepList").innerHTML = stepHtml;
+        }
+
+        function saveDraft() {
+            document.getElementById("status").innerHTML = "Status: Draft saved";
+            document.getElementById("err1").hidden = true;
+            document.getElementById("err3").hidden = true;
+        }
+
+        function getRadioValue(name) {
+            let list = document.getElementsByName(name);
+
+            for (let i = 0; i < list.length; i++) {
+                if (list[i].checked) {
+                    return list[i].value;
+                }
+            }
+            return "";
+        }
+
+        function getCheckedValues(name) {
+            let list = document.getElementsByName(name);
+            let chosen = [];
+
+            for (let i = 0; i < list.length; i++) {
+                if (list[i].checked) {
+                    chosen.push(list[i].value);
+                }
+            }
+            return chosen;
+        }
+
+        function submitAnswer() {
+            let s = scenario;
+            let typeChoice = getRadioValue("type");
+            let stepChoice = getRadioValue("step");
+            let cueChoice = getCheckedValues("cue");
+            let allGood = true;
+
+            if (typeChoice === "") {
+                document.getElementById("err1").hidden = false;
+                allGood = false;
+            }
+
+            if (stepChoice === "") {
+                document.getElementById("err3").hidden = false;
+                allGood = false;
+            }
+
+            if (allGood === false) {
+                document.getElementById("status").innerHTML = "Status: Draft kept (complete the required choices)";
+                return;
+            }
+
+            let score = 0;
+            let items = "";
+
+            if (typeChoice === s.answer) {
+                score++;
+                items += '<li><strong>Suspicious or Routine:</strong> <span class="good">Correct.</span> ' + s.whyType + "</li>";
+            } else {
+                items += '<li><strong>Suspicious or Routine:</strong> <span class="bad">Not correct.</span> The correct answer is ' + s.answer + ". " + s.whyType + "</li>";
+            }
+
+            let cuesOk = (cueChoice.length === s.correctCues.length);
+
+            for (let i = 0; i < cueChoice.length; i++) {
+                if (s.correctCues.includes(cueChoice[i]) === false) {
+                    cuesOk = false;
+                }
+            }
+
+            if (cuesOk === true) {
+                score++;
+                items += '<li><strong>Cues:</strong> <span class="good">Correct.</span> ' + s.whyCues + "</li>";
+            } else {
+                items += '<li><strong>Cues:</strong> <span class="bad">Not correct.</span> The correct cues are ' + s.correctCues.join(", ") + ". " + s.whyCues + "</li>";
+            }
+
+            if (stepChoice == s.correctStep) {
+                score++;
+                items += '<li><strong>Next step:</strong> <span class="good">Correct.</span> ' + s.whyStep + "</li>";
+            } else {
+                items += '<li><strong>Next step:</strong> <span class="bad">Not correct.</span> The best step is: ' + s.steps[s.correctStep] + ". " + s.whyStep + "</li>";
+            }
+
+            document.getElementById("scoreText").innerHTML = "Your practice score: " + score + " of 3 (this describes your practice in this case only)";
+            document.getElementById("feedbackList").innerHTML = items;
+            document.getElementById("feedback").hidden = false;
+            document.getElementById("status").innerHTML = "Status: Submitted";
+
+            let form = document.getElementById("answerForm");
+
+            for (let i = 0; i < form.elements.length; i++) {
+                form.elements[i].disabled = true;
+            }
+
+            document.getElementById("feedback").scrollIntoView();
+        }
+
+        function changeTheme() {
+            let choice = document.getElementById("theme").value;
+
+            if (choice === "Dark") {
+                document.body.className = "dark";
+            } else {
+                document.body.className = "";
+            }
+        }
+
+        renderScenario();
+    </script>
+</body>
+</html>
