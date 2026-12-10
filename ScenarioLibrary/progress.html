@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CyberSafe Lab | My Progress</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+            integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        :root {
+        --bg: #f4f4f7; --surface: #ffffff; --text: #1c1b22; --muted: #6b6a75;
+        --brand: #5b2a8c; --brand-hover: #491f73; --on-brand: #ffffff;
+        --tint: #ece4f7; --border: #d3d1da; --warn-bg: #fff4cf; --warn-border: #e8cf6a;
+        --focus: #1a5fd0; --error: #a8071a;
+        --font: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        [data-theme="dark"] {
+        --bg: #16151b; --surface: #1f1e26; --text: #f1f0f5; --muted: #a9a7b4;
+        --brand: #b995e8; --brand-hover: #cdb1f2; --on-brand: #1a1224;
+        --tint: #2a2438; --border: #3d3b49; --warn-bg: #33290f; --warn-border: #7a6420;
+        --focus: #7db0ff; --error: #ff9b9b;
+        }
+        [data-theme="contrast"] {
+        --bg: #ffffff; --surface: #ffffff; --text: #000000; --muted: #222222;
+        --brand: #3a0f66; --brand-hover: #000000; --on-brand: #ffffff;
+        --tint: #ffffff; --border: #000000; --warn-bg: #ffffff; --warn-border: #000000;
+        --focus: #0000ee; --error: #8a0000;
+        }
+
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.45; }
+        a { color: inherit; }
+        :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+        .skip-link { position: absolute; left: -9999px; top: 8px; z-index: 20; padding: 8px 12px;
+            background: var(--surface); color: var(--brand); border: 2px solid var(--brand); }
+        .skip-link:focus { left: 8px; }
+        
+        .site-header { background: var(--surface); border: 1px solid var(--border); border-left: 0; border-right: 0; }
+        .header-inner { display: flex; align-items: center; gap: 28px; min-height: 128px; padding: 0 47px; flex-wrap: wrap; }
+        .brand { color: var(--brand); font-weight: 600; font-size: 1.1rem; text-decoration: none; }
+        .nav-list { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+        .nav-list a { text-decoration: none; font-size: 0.95rem; padding: 4px 0; }
+        .nav-list a:hover { text-decoration: underline; }
+        .nav-list a[aria-current="page"] { color: var(--brand); text-decoration: underline; text-underline-offset: 4px; }
+        .theme-picker { margin-left: auto; position: relative; }
+        .theme-btn { font: inherit; font-size: 0.95rem; color: var(--text); background: var(--surface);
+        border: 1px solid var(--text); border-radius: 4px; padding: 10px 14px; cursor: pointer; }
+        .theme-btn:hover { background: var(--tint); }
+        .chev { margin-left: 4px; font-size: 0.8rem; }
+        .theme-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 10; min-width: 100%;
+        list-style: none; margin: 0; padding: 4px; background: var(--surface);
+        border: 1px solid var(--border); border-radius: 4px; box-shadow: 0 6px 18px rgba(0,0,0,.15); }
+        .theme-menu[hidden] { display: none; }
+        .theme-menu button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: var(--text);
+        background: none; border: 0; padding: 8px 12px; cursor: pointer; border-radius: 3px; white-space: nowrap; }
+        .theme-menu button:hover { background: var(--tint); }
+        .theme-menu button[aria-checked="true"] { font-weight: 600; color: var(--brand); }
+        .theme-menu button[aria-checked="true"]::after { content: " \2713"; }
+
+        main { padding: 40px 47px 40px; max-width: 1312px; margin: 0 auto; outline: none; }
+        h1 { font-size: 2rem; line-height: 1.15; margin: 10px 0 22px; font-weight: 700; }
+        .section-title { font-size: 1.25rem; line-height: 1.2; font-weight: 700; margin: 24px 0 16px; }
+
+        .banner { margin: 0; padding: 9px 12px; font-size: 0.8rem; font-weight: 600; background: var(--warn-bg);
+        border: 1px solid var(--warn-bg); border-radius: 4px; }
+        [data-theme="contrast"] .banner { border-color: var(--border); }
+
+        /* [BOOTSTRAP 2] Three summary cards with Bootstrap Grid (row + col-md-4). Gutter 16px */
+        .stats { --bs-gutter-x: 16px; --bs-gutter-y: 16px; margin-top: 4px; }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 18px 20px; }
+        /* Bootstrap .card ada warna teks & display flex sendiri, ini kekalkan design asal */
+        .card { display: block; color: var(--text); }
+        .stat-label { margin: 0 0 2px; font-size: 0.72rem; color: var(--muted); }
+        .stat-value { margin: 0; font-size: 2rem; line-height: 1.15; font-weight: 700; }
+
+        /* [BOOTSTRAP 3] Category table with Bootstrap .table + .table-responsive (warna ikut tema guna pembolehubah Bootstrap) */
+        .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+        .table { --bs-table-color: var(--text); --bs-table-bg: transparent; --bs-table-border-color: var(--border);
+        min-width: 520px; margin: 0; table-layout: fixed; font-size: 0.85rem; }
+        .table > thead { --bs-table-bg: var(--tint); }
+        .table > :not(caption) > * > * { padding: 10px 18px; }
+        .table th { font-weight: 600; }
+        .table > tbody > tr:last-child > * { border-bottom-width: 0; }
+
+        /* [BOOTSTRAP 4] Buttons with Bootstrap .btn (warna/saiz diset guna pembolehubah --bs-btn-*) */
+        .btn { --bs-btn-padding-x: 16px; --bs-btn-padding-y: 9px; --bs-btn-font-size: 0.95rem; --bs-btn-font-weight: 600;
+        --bs-btn-line-height: 1.45; --bs-btn-border-radius: 4px; --bs-btn-border-width: 1px;
+        --bs-btn-focus-box-shadow: none; font-family: inherit; }
+        .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+        .btn-brand { --bs-btn-color: var(--on-brand); --bs-btn-bg: var(--brand); --bs-btn-border-color: var(--brand);
+        --bs-btn-hover-color: var(--on-brand); --bs-btn-hover-bg: var(--brand-hover); --bs-btn-hover-border-color: var(--brand-hover);
+        --bs-btn-active-color: var(--on-brand); --bs-btn-active-bg: var(--brand-hover); --bs-btn-active-border-color: var(--brand-hover); }
+        .btn-line { --bs-btn-color: var(--text); --bs-btn-bg: var(--surface); --bs-btn-border-color: var(--text);
+        --bs-btn-hover-color: var(--text); --bs-btn-hover-bg: var(--tint); --bs-btn-hover-border-color: var(--text);
+        --bs-btn-active-color: var(--text); --bs-btn-active-bg: var(--tint); --bs-btn-active-border-color: var(--text); }
+        .btn-row { gap: 14px; margin: 0 0 20px; }
+        .empty-note { margin: 0 0 20px; font-size: 0.85rem; color: var(--muted); }
+
+        .rules { margin: 0; padding: 12px; font-size: 0.8rem; background: var(--warn-bg);
+        border: 1px solid var(--warn-border); border-radius: 4px; }
+        .site-footer { background: var(--tint); padding: 18px 47px; font-size: 0.78rem; color: var(--muted); }
+        .site-footer p { margin: 0; }
+
+        @media (max-width: 900px) {
+        .stats > .col-md-4 { width: 100%; }  /* [BOOTSTRAP 5] breakpoint 900px, sama macam scenario.html */
+        .header-inner { min-height: 0; padding: 20px 24px; }
+        main, .site-footer { padding-left: 24px; padding-right: 24px; }
+        h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link d-print-none" href="#main">Skip to main content</a>
+
+    <header class="site-header d-print-none">
+        <div class="header-inner">
+            <a class="brand" href="index.html">CyberSafe Lab</a>
+            <nav aria-label="Main">
+                <ul class="nav-list">
+                    <li><a href="Home.html">Home</a></li>
+                    <li><a href="/CyberSafe-Scam/ScenarioLibrary/index.html">Library</a></li>
+                    <li><a href="progress.html" aria-current="page">My Progress</a></li>
+                    <li><a href="about.html">About and Help</a></li>
+                </ul>
+            </nav>
+
+            <div class="theme-picker">
+                <button id="theme-btn" class="theme-btn" type="button" aria-haspopup="true"
+                        aria-expanded="false" aria-controls="theme-menu" onclick="toggleMenu()">
+                    Theme: <span id="theme-label">Light</span> <span aria-hidden="true" class="chev">v</span>
+
+                </button>
+                <ul id="theme-menu" class="theme-menu" role="menu" hidden>
+                    <li role="none"><button id="th-light" role="menuitemradio" aria-checked="true" type="button" onclick="chooseTheme('light')">Light</button></li>
+                    <li role="none"><button id="th-dark" role="menuitemradio" aria-checked="false" type="button" onclick="chooseTheme('dark')">Dark</button></li>
+                    <li role="none"><button id="th-contrast" role="menuitemradio" aria-checked="false" type="button" onclick="chooseTheme('contrast')">High contrast</button></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+        <h1 id="title">My Progress</h1>
+
+        <p class="banner" id="banner" role="status" aria-live="polite"></p>
+
+        <div class="stats row">
+            <div class="col-md-4">
+                <div class="card">
+                    <p class="stat-label">Submitted</p>
+                    <p class="stat-value" id="stat-submitted"></p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                <p class="stat-label">Points</p>
+                <p class="stat-value" id="stat-points"></p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <p class="stat-label">Percentage</p>
+                    <p class="stat-value" id="stat-percent"></p>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Category breakdown</h2>
+        <div class="table-wrap table-responsive">
+            <table class="table">
+                <caption class="visually-hidden">Progress by category</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Category</th>
+                        <th scope="col">Submitted</th>
+                        <th scope="col">Points</th>
+                        <th scope="col">Percentage</th>
+                    </tr>
+                </thead>
+                <tbody id="category-rows"></tbody>
+            </table>
+        </div>
+
+        <h2 class="section-title">Review submitted scenarios</h2>
+        <div id="review-area"></div>
+
+        <div class="btn-row d-flex flex-wrap d-print-none">
+            <button type="button" class="btn btn-brand" onclick="printReport()">Print Report</button>
+            <button type="button" class="btn btn-line" onclick="resetDemo()">Reset Demo</button>
+
+        </div>
+
+        <p class="rules d-print-none">Totals are recomputed from stored responses, never stored as editable numbers. Reset Demo opens a confirmation dialog (see Reset dialog frame). Golden Rules: 6 reversible (cancel reset), 7 user control, 1 same score format everywhere. </p>
+    </main>
+
+    <footer class="site-footer">
+        <p>Training exercise only. All messages are fictional. This is a rule-based educational exercise, not a real scam detector or an official reporting service. </p>
+    </footer>
+
+    <script>
+        const TOTAL = 12;
+        const POINTS_PER_SCENARIO = 10;
+        const categories = ["Account Alerts", "Parcel Messages", "Job Offers", "Campus Notices"];
+
+        const scenarios = [
+            { id: "S001", category: "Account Alerts", answer: { cls: "Suspicious", cues: "AB", action: 2 } },
+            { id: "S002", category: "Account Alerts", answer: { cls: "Routine", cues: "", action: 2 } },
+            { id: "S003", category: "Account Alerts",  answer: { cls: "Suspicious", cues: "",   action: 2 } },
+            { id: "S004", category: "Parcel Messages", answer: { cls: "Suspicious", cues: "",   action: 2 } },
+            { id: "S005", category: "Parcel Messages", answer: { cls: "Routine",    cues: "",   action: 2 } },
+            { id: "S006", category: "Parcel Messages", answer: { cls: "Suspicious", cues: "",   action: 2 } },
+            { id: "S007", category: "Job Offers",      answer: { cls: "Suspicious", cues: "",   action: 2 } },
+            { id: "S008", category: "Job Offers",      answer: { cls: "Routine",    cues: "",   action: 2 } },
+            { id: "S009", category: "Job Offers",      answer: { cls: "Suspicious", cues: "",   action: 2 } },
+            { id: "S010", category: "Campus Notices",  answer: { cls: "Routine",    cues: "",   action: 2 } },
+            { id: "S011", category: "Campus Notices",  answer: { cls: "Suspicious", cues: "",   action: 2 } },
+            { id: "S012", category: "Campus Notices",  answer: { cls: "Routine",    cues: "",   action: 2 } }
+        ];
+
+        function isSubmitted(i) {
+            return localStorage.getItem('csl-s' + i + '-done') === 'yes';
+        }
+
+        function scoreScenario(i) {
+            const key = 'csl-s' + i + '-';
+            const correct = scenarios[i].answer;
+            let points = 0;
+            if (localStorage.getItem(key + 'cls') === correct.cls) { points = points + 4; }
+            if ((localStorage.getItem(key + 'cues') || "") === correct.cues) { points = points + 2; }
+            if (Number(localStorage.getItem(key + 'action') || "") === correct.action) { points = points + 4; }
+            return points;
+        }
+
+        function formatOf(part, whole) {
+            return part + " of " + whole;
+        }
+        function formatPercent(points, max) {
+            if (max === 0) { return "Not started"; }
+            return (points / max * 100).toFixed(1) + "%";
+        }
+
+        function render() {
+            const rows = [];
+            for (let c = 0; c < categories.length; c++) {
+                rows.push({ name: categories[c], total: 0, submitted: 0, points: 0, max: 0 });
+            }
+            let submittedAll = 0;
+            let pointsAll = 0;
+            let reviewHtml = "";
+
+            for (let i = 0; i < scenarios.length; i++) {
+                for (let c = 0; c < rows.length; c++) {
+                    if (rows[c].name === scenarios[i].category) {
+                        rows[c].total = rows[c].total + 1;
+                        if (isSubmitted(i)) {
+                            const p = scoreScenario(i);
+                            rows[c].submitted = rows[c].submitted + 1;
+                            rows[c].points = rows[c].points + p;
+                            rows[c].max = rows[c].max + POINTS_PER_SCENARIO;
+                            submittedAll = submittedAll + 1;
+                            pointsAll = pointsAll + p;
+                            reviewHtml += '<button type="button" class="btn btn-line" onclick="reviewScenario(' + i + ')">Review ' + scenarios[i].id + '</button>';
+                        }
+                    }
+                }
+            }
+            const maxAll = submittedAll * POINTS_PER_SCENARIO;
+
+            let message = "";
+            if (submittedAll === 0) {
+                message = "Not started: no scenarios submitted yet. Open the Library, answer a scenario and press Submit. Your totals will appear here.";
+            } else if (submittedAll < TOTAL) {
+                message = "Incomplete attempt: " + submittedAll + " of " + TOTAL + " scenarios submitted. (With none submitted this area shows Not started and guidance.)";
+            } else {
+                message = "Complete: all " + TOTAL + " scenarios submitted.";
+            }
+            document.getElementById('banner').innerHTML = message;
+
+            document.getElementById('stat-submitted').innerHTML = formatOf(submittedAll, TOTAL);
+            document.getElementById('stat-points').innerHTML = formatOf(pointsAll, maxAll);
+            document.getElementById('stat-percent').innerHTML = formatPercent(pointsAll, maxAll);
+
+            let tableHtml = "";
+            for (let c = 0; c < rows.length; c++) {
+                tableHtml += '<tr>' +
+                    '<td>' + rows[c].name + '</td>' +
+                    '<td>' + formatOf(rows[c].submitted, rows[c].total) + '</td>' +
+                    '<td>' + formatOf(rows[c].points, rows[c].max) + '</td>' +
+                    '<td>' + formatPercent(rows[c].points, rows[c].max) + '</td>' +
+                    '</tr>';
+            }
+            document.getElementById('category-rows').innerHTML = tableHtml;
+
+            if (reviewHtml === "") {
+                document.getElementById('review-area').innerHTML = 
+                    '<p class="empty-note">No submitted scenarios yet. After you submit one, a Review button appears here.</p>';
+            } else {
+                document.getElementById('review-area').innerHTML = '<div class="btn-row d-flex flex-wrap d-print-none">' + reviewHtml + '</div>';
+            }
+        }
+
+        function reviewScenario(i) {
+            localStorage.setItem('csl-current', i);
+            window.location.href = 'feedback.html';
+        }
+
+        function printReport() {
+            window.print();
+        }
+
+        function resetDemo() {
+            const sure = confirm("Reset the demo? This clears all saved answers and progress. Choose Cancel to keep everything.");
+            if (sure === false) { return; }
+            for (let i = 0; i < scenarios.length; i++) {
+                const key = 'csl-s' + i + '-';
+                localStorage.removeItem(key + 'cls');
+                localStorage.removeItem(key + 'cues');
+                localStorage.removeItem(key + 'action');
+                localStorage.removeItem(key + 'done');
+
+            }
+            localStorage.removeItem('csl-current');
+            localStorage.removeItem('csl-done');
+            render();
+        }
+
+        function applyTheme(theme) {
+            const names = { light: 'Light', dark: 'Dark', contrast: 'High contrast' };
+            const ids = ['light', 'dark', 'contrast'];
+            document.documentElement.setAttribute('data-theme', theme);
+            document.getElementById('theme-label').innerHTML = names[theme];
+            for (let i = 0; i < ids.length; i++) {
+                document.getElementById('th-' + ids[i]).setAttribute('aria-checked', ids[i] === theme);
+            }
+            localStorage.setItem('csl-theme', theme);
+        }
+        function toggleMenu() {
+            const menu = document.getElementById('theme-menu');
+            menu.hidden = !menu.hidden;
+            document.getElementById('theme-btn').setAttribute('aria-expanded', !menu.hidden);
+        }
+        function chooseTheme(theme) {
+            applyTheme(theme);
+            toggleMenu();
+            document.getElementById('theme-btn').focus();
+        }
+
+        applyTheme(localStorage.getItem('csl-theme') || 'light');
+        render();
+        
+
+    </script>
+
+    
+</body>
+</html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberSafe Lab | Scenario</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+        <style>
+          :root {
+          --bg: #f4f4f7; --surface: #ffffff; --text: #1c1b22; --muted: #6b6a75;
+          --brand: #5b2a8c; --brand-hover: #491f73; --on-brand: #ffffff;
+          --tint: #ece4f7; --border: #d3d1da; --warn-bg: #fff4cf; --warn-border: #e8cf6a;
+          --focus: #1a5fd0; --error: #a8071a;
+          --font: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        [data-theme="dark"] {
+          --bg: #16151b; --surface: #1f1e26; --text: #f1f0f5; --muted: #a9a7b4;
+          --brand: #b995e8; --brand-hover: #cdb1f2; --on-brand: #1a1224;
+          --tint: #2a2438; --border: #3d3b49; --warn-bg: #33290f; --warn-border: #7a6420;
+          --focus: #7db0ff; --error: #ff9b9b;
+        }
+        [data-theme="contrast"] {
+          --bg: #ffffff; --surface: #ffffff; --text: #000000; --muted: #222222;
+          --brand: #3a0f66; --brand-hover: #000000; --on-brand: #ffffff;
+          --tint: #ffffff; --border: #000000; --warn-bg: #ffffff; --warn-border: #000000;
+          --focus: #0000ee; --error: #8a0000;
+        }
+
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.45; }
+        a { color: inherit; }
+        :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+        /* Skip link (only visible on keyboard focus) */
+        .skip-link { position: absolute; left: -9999px; top: 8px; z-index: 20; padding: 8px 12px;
+          background: var(--surface); color: var(--brand); border: 2px solid var(--brand); }
+        .skip-link:focus { left: 8px; }
+
+        /* Header (same as Home.html) */
+        .site-header { background: var(--surface); border: 1px solid var(--border); border-left: 0; border-right: 0; }
+        .header-inner { display: flex; align-items: center; gap: 28px; min-height: 128px; padding: 0 47px; flex-wrap: wrap; }
+        .brand { color: var(--brand); font-weight: 600; font-size: 1.1rem; text-decoration: none; }
+        .nav-list { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+        .nav-list a { text-decoration: none; font-size: 0.95rem; padding: 4px 0; }
+        .nav-list a:hover { text-decoration: underline; }
+        .nav-list a[aria-current="page"] { color: var(--brand); text-decoration: underline; text-underline-offset: 4px; }
+        .theme-picker { margin-left: auto; position: relative; }
+        .theme-btn { font: inherit; font-size: 0.95rem; color: var(--text); background: var(--surface);
+          border: 1px solid var(--text); border-radius: 4px; padding: 10px 14px; cursor: pointer; }
+        .theme-btn:hover { background: var(--tint); }
+        .chev { margin-left: 4px; font-size: 0.8rem; }
+        .theme-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 10; min-width: 100%;
+          list-style: none; margin: 0; padding: 4px; background: var(--surface);
+          border: 1px solid var(--border); border-radius: 4px; box-shadow: 0 6px 18px rgba(0,0,0,.15); }
+        .theme-menu[hidden] { display: none; }
+        .theme-menu button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: var(--text);
+          background: none; border: 0; padding: 8px 12px; cursor: pointer; border-radius: 3px; white-space: nowrap; }
+        .theme-menu button:hover { background: var(--tint); }
+        .theme-menu button[aria-checked="true"] { font-weight: 600; color: var(--brand); }
+        .theme-menu button[aria-checked="true"]::after { content: " \2713"; }
+
+        /* Main */
+        main { padding: 40px 47px 32px; max-width: 1312px; margin: 0 auto; outline: none; }
+        .back { color: var(--brand); font-size: 0.8rem; }
+        .title-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 22px 0 22px; }
+        h1 { font-size: 2rem; line-height: 1.15; margin: 0; font-weight: 700; }
+        .badge { background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 999px;
+          padding: 3px 10px; font-size: 0.68rem; font-weight: 600; }
+        .sid { font-size: 0.85rem; color: var(--muted); }
+
+        /* [BOOTSTRAP 2] Two columns with Bootstrap Grid (row + col-md-6). Gutter 26px = gap asal */
+        .layout { --bs-gutter-x: 26px; --bs-gutter-y: 26px; margin-bottom: 28px; }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 18px 20px; }
+        .msg-label { margin: 0 0 12px; font-size: 0.72rem; color: var(--muted); }
+        .meta { margin: 0 0 8px; font-size: 0.85rem; }
+        .card hr { border: 0; border-top: 1px solid var(--border); margin: 12px 0; }
+        .body { margin: 0 0 14px; font-size: 1.02rem; line-height: 1.5; }
+        .inert { margin: 0; padding: 8px 10px; background: var(--bg); border: 1px solid var(--border);
+          border-radius: 4px; font-size: 0.72rem; color: var(--muted); }
+
+        .status { margin: 0 0 12px; font-size: 0.85rem; }
+        fieldset { min-width: 0; margin: 0 0 14px; padding: 14px 14px 8px; background: var(--surface);
+          border: 1px solid var(--border); border-radius: 8px; }
+        legend { float: left; width: 100%; padding: 0; margin: 0 0 6px; font-size: 0.95rem; font-weight: 600; }
+        legend + * { clear: both; }
+        .opt { display: flex; align-items: flex-start; gap: 10px; margin: 8px 0; font-size: 0.85rem; cursor: pointer; }
+        .opt input { flex: none; margin: 1px 0 0; }
+        input[type="radio"], input[type="checkbox"] { appearance: none; -webkit-appearance: none;
+          width: 18px; height: 18px; background: var(--surface); border: 2px solid var(--text); cursor: pointer; }
+        input[type="radio"] { border-radius: 50%; }
+        input[type="checkbox"] { border-radius: 2px; }
+        input:checked { background: var(--text); }
+        input:disabled { opacity: 0.6; cursor: not-allowed; }
+        .error { margin: 6px 0 8px; font-size: 0.72rem; font-weight: 700; color: var(--error); }
+        .error[hidden] { display: none; }
+
+        .btn-primary { display: inline-block; font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+          text-decoration: none; background: var(--brand); color: var(--on-brand); border: 2px solid var(--brand);
+          border-radius: 4px; padding: 14px 20px; }
+        .btn-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
+        #submit-btn[hidden], #after[hidden] { display: none; }
+        #after { margin: 0; }
+
+        /* [BOOTSTRAP 3] Pembetulan kecil supaya design KEKAL sama (Bootstrap ada style sendiri untuk .card, .badge, hr) */
+        .card { display: block; color: var(--text); }
+        .card hr { opacity: 1; }
+        .badge { color: var(--text); line-height: 1.45; white-space: normal; }
+
+        .rules { margin: 0; padding: 12px; font-size: 0.8rem; background: var(--warn-bg);
+          border: 1px solid var(--warn-border); border-radius: 4px; }
+        .site-footer { background: var(--tint); padding: 18px 47px; font-size: 0.78rem; color: var(--muted); }
+        .site-footer p { margin: 0; }
+
+        @media (max-width: 900px) {
+          .layout > .col-md-6 { width: 100%; }  /* [BOOTSTRAP 4] kekalkan breakpoint 900px asal */
+          .header-inner { min-height: 0; padding: 20px 24px; }
+          main, .site-footer { padding-left: 24px; padding-right: 24px; }
+          h1 { font-size: 1.6rem; }
+        }
+
+
+        </style>
+
+        
+
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">CyberSafe Lab</a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="Home.html">Home</a></li>
+          <li><a href="/CyberSafe-Scam/ScenarioLibrary/index.html" aria-current="page">Library</a></li>
+          <li><a href="progress.html">My Progress</a></li>
+          <li><a href="about.html">About and Help</a></li>
+        </ul>
+      </nav>
+      <div class="theme-picker">
+        <button id="theme-btn" class="theme-btn" type="button" aria-haspopup="true"
+              aria-expanded="false" aria-controls="theme-menu" onclick="toggleMenu()">
+              Theme: <span id="theme-label">Light</span> <span aria-hidden="true" class="chev">v</span>
+
+            </button>
+            <ul id="theme-menu" class="theme-menu" role="menu" hidden>
+              <li role="none"><button id="th-light" role="menuitemradio" aria-checked="true" type="button" onclick="chooseTheme('light')">Light</button></li>
+              <li role="none"><button id="th-dark" role="menuitemradio" aria-checked="false" type="button" onclick="chooseTheme('dark')">Dark</button></li>
+              <li role="none"><button id="th-contrast" role="menuitemradio" aria-checked="false" type="button" onclick="chooseTheme('contrast')">High contrast</button></li>
+            </ul>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <a class="back" href="/CyberSafe-Scam/ScenarioLibrary/index.html">&lt; Back to Library</a>
+
+    <div class="title-row">
+      <h1 id="title">Scenario</h1>
+      <span class="badge">TRAINING EXAMPLE</span>
+      <span class="sid" id="sid"></span>
+    </div>
+
+    <div class="layout row align-items-start">
+      <div class="col-md-6">
+        <section class="card" aria-labelledby="msg-label">
+          <p class="msg-label" id="msg-label">MESSAGE (display only)</p>
+          <p class="meta"><strong>From:</strong> <span id="from"></span></p>
+          <p class="meta"><strong>Context:</strong> <span id="context"></span></p>
+          <p class="meta"><strong>Subject:</strong> <span id="subject"></span></p>
+          <hr>
+          <p class="body" id="body"></p>
+          <p class="inert" id="note"></p>
+        </section>
+      </div>
+
+      <div class="col-md-6">
+        <p class="status" id="status" role="status" aria-live="polite">Status: No draft yet</p>
+
+        <form onsubmit="return submitAnswer()">
+          <fieldset aria-describedby="err-cls">
+            <legend>1. Is this message Suspicious or Routine? (required)</legend>
+            <div>
+              <label class="opt"><input type="radio" name="cls" value="Suspicious" onchange="saveDraft()"> Suspicious</label>
+              <label class="opt"><input type="radio" name="cls" value="Routine" onchange="saveDraft()"> Routine</label>
+              <p class="error" id="err-cls" hidden>Error: Choose Suspicious or Routine before submitting. (shown beside the field; linked with aria-describedby)</p>
+
+
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. Which cues do you notice? (optional: none is a valid answer)</legend>
+            <div id="cue-list"></div>
+          </fieldset>
+
+          <fieldset aria-describedby="err-action">
+            <legend>3. What is the best next step? (required)</legend>
+            <div>
+              <div id="action-list"></div>
+              <p class="error" id="err-action" hidden>Error: Choose one next step before submitting. (shown beside the field; linked with aria-describedby)</p>
+
+            </div>
+          </fieldset>
+
+          <button class="btn-primary" id="submit-btn" type="submit">Submit answer</button>
+          <p id="after" hidden><a class="btn-primary" href="feedback.html">View feedback</a></p>
+
+        </form>
+      </div>
+    </div>
+
+    <p class="rules">Choices save automatically as a Draft (announced politely, no score yet). Submit blocked if required choices are missing, draft kept. After submit the form locks and links to feedback. Golden Rules: 8 message and choices side by side, 5 error prevention, 3 informative feedback, 6 change draft freely.</p>
+  </main>
+
+  <footer class="site-footer">
+    <p>Training exercise only. All messages are fictional. This is a rule-based educational exercise, not a real scam detector or an official reporting service.</p>
+
+  </footer>
+
+  <script>
+    const TOTAL = 12;
+
+    const scenarios = [
+      {
+        id: "S001",
+        title: "Account locked in two hours",
+        from: "NorthBank Security &lt;alerts@northbank-secure.example.com&gt;",
+        context: "You have a NorthBank account.",
+        subject: "URGENT: Account suspended today",
+        body: "Dear customer, we detected unusual activity on your account. Your account will be locked in 2 hours unless you confirm your identity. Reply with your username and password, or visit https://northbank-secure.example.com/verify now. Security Team",
+        note: "Sample link shown as plain text. It cannot be opened or clicked.",
+        cues: [
+          "Pressure to act immediately",
+          "Requests a password",
+          "Message is about a bank account",
+          "Message is written in English"
+        ],
+        actions: [
+          "Reply with your username and password",
+          "Click the link and sign in quickly",
+          "Verify independently: open the official banking app or call the number on your card"
+        ],
+        shortActions: ["Reply with password", "Click the link", "Verify independently"],
+        answer: { cls: "Suspicious", cues: "AB", action: 2 },
+        why: "Banks do not ask for passwords by message, and a countdown is designed to stop you thinking. The link domain is not one you saved or typed. Use the official app or the number on your card."
+      },
+      {
+        id: "S002",
+        title: "Library book reminder",
+        from: "City Library &lt;noreply@citylibrary.example.org&gt;",
+        context: "You borrowed a book last week and signed up for reminders.",
+        subject: "Reminder: your book is due on Friday",
+        body: "Hello, this is a reminder that your borrowed book is due on Friday. You can renew it by signing in to your library account on the library website or app. Thank you, City Library",
+        note: "No links are included in this sample message.",
+        cues: [
+          "Pressure to act immediately",
+          "Requests a password",
+          "Asks you to pay a fee now",
+          "Message is written in English"
+        ],
+        actions: [
+          "Delete it without reading",
+          "Reply with your card number",
+          "Sign in to your library account yourself if you want to renew"
+        ],
+        shortActions: ["Delete it", "Reply with card number", "Sign in yourself"],
+        answer: { cls: "Routine", cues: "", action: 2 },
+        why: "This is a routine reminder you signed up for. It does not ask for a password or a payment, and it sets no countdown. If you want to renew, sign in through the app or the site you saved."
+      }
+    ];
+
+    let current = Number(localStorage.getItem('csl-current')) || 0;
+    if (current >= scenarios.length) { current = 0; }
+    localStorage.setItem('csl-current', current);
+    const s = scenarios[current];
+    const key = 'csl-s' + current + '-';
+
+    function render() {
+      document.title = 'CyberSafe Lab | ' + s.title;
+      document.getElementById('title').innerHTML = s.title;
+      document.getElementById('sid').innerHTML = 'Scenario ' + s.id + ' of ' + TOTAL;
+      document.getElementById('from').innerHTML = s.from;
+      document.getElementById('context').innerHTML = s.context;
+      document.getElementById('subject').innerHTML = s.subject;
+      document.getElementById('body').innerHTML = s.body;
+      document.getElementById('note').innerHTML = s.note;
+
+      const letters = ["A", "B", "C", "D"];
+      let cueHtml = "";
+      for (let i = 0; i < s.cues.length; i++) {
+        cueHtml += '<label class="opt"><input type="checkbox" name="cue" value="' + letters[i] +
+          '" onchange="saveDraft()"><span>' + letters[i] + '&nbsp;&nbsp;' + s.cues[i] + '</span></label>';
+      }
+      document.getElementById('cue-list').innerHTML = cueHtml;
+
+      let actionHtml = "";
+      for (let i = 0; i < s.actions.length; i++) {
+        actionHtml += '<label class="opt"><input type="radio" name="action" value="' + i +
+          '" onchange="saveDraft()"><span>' + s.actions[i] + '</span></label>';
+      }
+      document.getElementById('action-list').innerHTML = actionHtml;
+    }
+
+    function getRadio(name) {
+      const list = document.getElementsByName(name);
+      for (let i = 0; i < list.length; i++) {
+        if (list[i].checked) { return list[i].value; }
+      }
+      return "";
+    }
+  function setRadio(name, value) {
+    const list = document.getElementsByName(name);
+    for (let i = 0; i < list.length; i++) {
+    list[i].checked = (list[i].value === value);
+    }
+  }
+  function getCues() {
+    const list = document.getElementsByName('cue');
+    let out = "";
+    for (let i = 0; i < list.length; i++) {
+      if (list[i].checked) { out += list[i].value; }
+    }
+    return out;
+  }
+  function setCues(text) {
+    const list = document.getElementsByName('cue');
+    for (let i = 0; i < list.length; i++) {
+      list[i].checked = text.includes(list[i].value);
+    }
+  }
+    
+    function saveDraft() {
+      localStorage.setItem(key + 'cls', getRadio('cls'));
+      localStorage.setItem(key + 'cues', getCues());
+      localStorage.setItem(key + 'action', getRadio('action'));
+      document.getElementById('err-cls').hidden = true;
+      document.getElementById('err-action').hidden = true;
+      document.getElementById('status').innerHTML = 'Status: Draft saved';
+    }
+
+    function lockForm() {
+      const names = ['cls', 'cue', 'action'];
+      for (let n = 0; n < names.length; n++) {
+        const list = document.getElementsByName(names[n]);
+        for (let i = 0; i < list.length; i++) { list[i].disabled = true; }
+      }
+      document.getElementById('submit-btn').hidden = true;
+      document.getElementById('after').hidden = false;
+      document.getElementById('status').innerHTML = 'Status: Submitted (locked)';
+
+    }
+    
+    function submitAnswer() {
+      let ok = true;
+      if (getRadio('cls') === "") {
+        document.getElementById('err-cls').hidden = false;
+        ok = false;
+      }
+      if (getRadio('action') === "") {
+        document.getElementById('err-action').hidden = false;
+        ok = false;
+      }
+      if (!ok) {
+        document.getElementById('status').innerHTML = 'Status: Submit blocked. Required choices are missing. Draft kept.';
+        return false;
+      }
+      saveDraft();
+      if (localStorage.getItem(key + 'done') !== 'yes') {
+        const done = Number(localStorage.getItem('csl-done')) || 0;
+        localStorage.setItem('csl-done', done + 1);
+        localStorage.setItem(key + 'done', 'yes');
+      }
+      lockForm();
+      return false;
+    }
+
+    function applyTheme(theme) {
+    const names = { light: 'Light', dark: 'Dark', contrast: 'High contrast' };
+    const ids = ['light', 'dark', 'contrast'];
+    document.documentElement.setAttribute('data-theme', theme);
+    document.getElementById('theme-label').innerHTML = names[theme];
+    for (let i = 0; i < ids.length; i++) {
+      document.getElementById('th-' + ids[i]).setAttribute('aria-checked', ids[i] === theme);
+    }
+    localStorage.setItem('csl-theme', theme);
+    }
+    function toggleMenu() {
+      const menu = document.getElementById('theme-menu');
+      menu.hidden = !menu.hidden;
+      document.getElementById('theme-btn').setAttribute('aria-expanded', !menu.hidden);
+    }
+    function chooseTheme(theme) {
+      applyTheme(theme);
+      toggleMenu();
+      document.getElementById('theme-btn').focus();
+    }
+
+    // ---------- Start ----------
+    applyTheme(localStorage.getItem('csl-theme') || 'light');
+    render();
+    if (localStorage.getItem(key + 'cls') !== null) {
+      setRadio('cls', localStorage.getItem(key + 'cls'));
+      setCues(localStorage.getItem(key + 'cues') || "");
+      setRadio('action', localStorage.getItem(key + 'action') || "");
+      document.getElementById('status').innerHTML = 'Status: Draft saved';
+    }
+    if (localStorage.getItem(key + 'done') === 'yes') { lockForm(); }
+  </script>
+</body>
+</html>
