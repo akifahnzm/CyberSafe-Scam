@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberSafe Lab | S006 Shop order dispatched</title>
+<style>
+:root{
+  --bg:#f4f4f7;--surface:#fff;--text:#1c1b22;--muted:#6b6a75;--brand:#5b2a8c;--brand-hover:#491f73;
+  --on-brand:#fff;--tint:#ece4f7;--border:#d3d1da;--warn-bg:#fff4cf;--warn-border:#e8cf6a;
+  --focus:#1a5fd0;--danger:#b00020;--badge-bg:#fdf0c4;--badge-text:#3b3000;--inert:#efeff3;
+  --font:"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#16151b;--surface:#1f1e26;--text:#f1f0f5;--muted:#a9a7b4;--brand:#b995e8;--brand-hover:#cdb1f2;
+  --on-brand:#1a1224;--tint:#2a2438;--border:#3d3b49;--warn-bg:#33290f;--warn-border:#7a6420;
+  --focus:#7db0ff;--danger:#ff8f9f;--badge-bg:#4a3d10;--badge-text:#fff3c4;--inert:#2a2933;
+}
+[data-theme="contrast"]{
+  --bg:#fff;--surface:#fff;--text:#000;--muted:#222;--brand:#3a0f66;--brand-hover:#000;--on-brand:#fff;
+  --tint:#fff;--border:#000;--warn-bg:#fff;--warn-border:#000;--focus:#0000ee;--danger:#a00000;
+  --badge-bg:#fff;--badge-text:#000;--inert:#fff;
+}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.45}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+h1:focus,h2:focus,main:focus{outline:none}
+
+.skip-bar{background:var(--tint);font-size:.75rem;padding:4px 47px}
+.skip-bar a{color:var(--brand);text-decoration:none}
+.skip-bar a:hover{text-decoration:underline}
+.skip-hint{color:var(--brand);margin-left:4px}
+
+.site-header{background:var(--surface);border:1px solid var(--border);border-left:0;border-right:0}
+.header-inner{display:flex;align-items:center;gap:28px;min-height:96px;padding:0 47px;flex-wrap:wrap}
+body[data-view="home"] .header-inner{min-height:128px}
+.brand{color:var(--brand);font-weight:600;font-size:1.1rem;text-decoration:none}
+.nav-list{display:flex;gap:28px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav-list a{text-decoration:none;font-size:.95rem;padding:4px 0}
+.nav-list a:hover{text-decoration:underline}
+.nav-list a[aria-current="page"]{color:var(--brand);text-decoration:underline;text-underline-offset:4px}
+
+.theme-picker{margin-left:auto;position:relative}
+.theme-btn{font:inherit;font-size:.95rem;color:var(--text);background:var(--surface);border:1px solid var(--text);border-radius:4px;padding:10px 14px;cursor:pointer}
+.theme-btn:hover{background:var(--tint)}
+.chev{margin-left:4px;font-size:.8rem}
+.theme-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:10;min-width:100%;list-style:none;margin:0;padding:4px;background:var(--surface);border:1px solid var(--border);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.theme-menu[hidden]{display:none}
+.theme-menu button{width:100%;text-align:left;font:inherit;font-size:.95rem;color:var(--text);background:none;border:0;padding:8px 12px;cursor:pointer;border-radius:3px;white-space:nowrap}
+.theme-menu button:hover{background:var(--tint)}
+.theme-menu button[aria-checked="true"]{font-weight:600;color:var(--brand)}
+.theme-menu button[aria-checked="true"]::after{content:" \2713"}
+
+.disclaimer-bar{background:var(--tint);padding:18px 47px}
+.disclaimer-bar p{margin:0;font-size:.78rem;color:var(--muted)}
+body:not([data-view="home"]) .disclaimer-bar{display:none}
+
+main{padding:40px 47px 36px;max-width:1312px;margin:0 auto;outline:none}
+body[data-view="home"] main{padding-top:48px}
+h1{font-size:2.6rem;line-height:1.15;margin:0 0 24px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.5rem;margin:0 0 20px;font-weight:600}
+
+.btn-primary,.btn-secondary{display:inline-block;font:inherit;font-size:.95rem;font-weight:600;cursor:pointer;border-radius:4px;padding:14px 20px;text-decoration:none;text-align:center}
+.btn-primary{background:var(--brand);color:var(--on-brand);border:2px solid var(--brand)}
+.btn-primary:hover{background:var(--brand-hover);border-color:var(--brand-hover)}
+.btn-primary:active{transform:translateY(1px)}
+.btn-secondary{background:var(--surface);color:var(--brand);border:2px solid var(--brand)}
+.btn-secondary:hover{background:var(--tint)}
+
+/* Home */
+.notice{margin:0 0 28px;padding:16px;background:var(--surface);border:1px solid var(--brand);border-radius:4px;font-size:.95rem}
+.start-row{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.count{margin:0;font-size:1.35rem;font-weight:500}
+.hint{font-size:.78rem;color:var(--muted)}
+.steps{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:20px}
+.steps .card{min-height:118px}
+.num{display:block;color:var(--brand);font-size:1.6rem;font-weight:500;margin-bottom:6px}
+.card h3{margin:0 0 6px;font-size:1rem;font-weight:600}
+.card p{margin:0;font-size:.8rem;color:var(--muted)}
+.rules{margin:24px 0 0;padding:12px;font-size:.8rem;background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:4px}
+body[data-view="home"] .rules{margin-top:0}
+
+/* Scenario */
+.back{display:inline-block;color:var(--brand);font-size:.8rem;margin-bottom:18px}
+.title-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+.title-row h1{margin:0;font-size:1.9rem}
+.badge{background:var(--badge-bg);color:var(--badge-text);font-size:.65rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border-radius:999px;padding:5px 12px;border:1px solid var(--warn-border)}
+.scn{color:var(--muted);font-size:.85rem}
+.cols{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:24px;align-items:start}
+.msg{padding:20px 18px}
+.msg-label{margin:0 0 14px;font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.02em}
+.msg dl{margin:0}
+.msg .row{display:flex;gap:6px;margin:0 0 8px;font-size:.82rem}
+.msg dt{font-weight:600;white-space:nowrap}
+.msg dd{margin:0}
+.msg hr{border:0;border-top:1px solid var(--border);margin:12px 0}
+.msg .body{margin:0 0 14px;font-size:1rem;line-height:1.4}
+.inert{margin:0;padding:10px 12px;background:var(--inert);border:1px solid var(--border);border-radius:3px;font-size:.72rem;color:var(--muted)}
+.status{margin:0 0 12px;font-weight:700;font-size:.85rem}
+fieldset.qcard{margin:0 0 12px;padding:14px 16px 12px;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:6px}
+.qcard legend{padding:0;font-weight:600;font-size:.95rem;margin-bottom:6px;float:left;width:100%}
+.qcard legend+*{clear:both}
+.opt{display:flex;align-items:center;gap:10px;padding:3px 0;font-size:.85rem;cursor:pointer}
+.opt input{width:16px;height:16px;margin:0;accent-color:var(--text);flex:none}
+.opt input:disabled+span{opacity:.75}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.error{margin:6px 0 0;color:var(--danger);font-size:.72rem;font-weight:700}
+.error[hidden]{display:none}
+.submit-row{margin-top:4px}
+.feedback{margin-top:28px;padding:22px}
+.feedback h2{font-size:1.3rem;margin-bottom:10px}
+.score{margin:0 0 12px;font-weight:600}
+.fb-list{margin:0 0 18px;padding-left:20px;font-size:.9rem}
+.fb-list li{margin-bottom:10px}
+.fb-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+/* Library / Progress / About */
+.lib-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.lib-item{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 18px}
+.lib-item .id{font-weight:700;color:var(--brand);min-width:52px}
+.lib-item .t{flex:1;min-width:180px}
+.lib-item .s{font-size:.8rem;color:var(--muted)}
+.lib-item a{color:var(--brand);font-weight:600}
+.soon{color:var(--muted)}
+.prose{max-width:720px}
+.prose p,.prose li{font-size:.95rem}
+table.prog{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:6px}
+.prog th,.prog td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);font-size:.9rem}
+.prog th{font-size:.8rem;color:var(--muted)}
+
+.site-footer{background:var(--tint);padding:18px 47px;margin-top:20px}
+.site-footer p{margin:0;font-size:.78rem;color:var(--muted)}
+body[data-view="home"] .site-footer{background:transparent}
+
+@media (max-width:900px){
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .cols{grid-template-columns:1fr}
+  .header-inner,body[data-view="home"] .header-inner{min-height:0;padding:20px 24px}
+  main,.skip-bar,.disclaimer-bar,.site-footer{padding-left:24px;padding-right:24px}
+  h1{font-size:2rem}
+}
+@media (max-width:520px){.steps{grid-template-columns:1fr}.theme-picker{margin-left:0}}
+
+</style>
+</head>
+<body data-view="scenario" data-page="scenario" data-scenario="S006">
+<div class="skip-bar"><a class="skip-link" href="#main">[Skip to main content]</a><span class="skip-hint">(visible on keyboard focus)</span></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">CyberSafe Lab</a>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="library.html" aria-current="page">Library</a></li>
+        <li><a href="progress.html">My Progress</a></li>
+        <li><a href="about.html">About and Help</a></li>
+      </ul>
+    </nav>
+    <div class="theme-picker">
+      <button id="theme-btn" class="theme-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu">Theme: <span id="theme-label">Light</span> <span aria-hidden="true" class="chev">v</span></button>
+      <ul id="theme-menu" class="theme-menu" role="menu" hidden>
+        <li role="none"><button role="menuitemradio" aria-checked="true" data-theme="light" type="button">Light</button></li>
+        <li role="none"><button role="menuitemradio" aria-checked="false" data-theme="dark" type="button">Dark</button></li>
+        <li role="none"><button role="menuitemradio" aria-checked="false" data-theme="contrast" type="button">High contrast</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<div class="disclaimer-bar"><p>Training exercise only. All messages are fictional. This is a rule-based educational exercise, not a real scam detector or an official reporting service.</p></div>
+
+<main id="main" tabindex="-1">
+<a class="back" href="library.html">&lt; Back to Library</a>
+<div class="title-row"><h1>Shop order dispatched</h1><span class="badge">Training example</span><span class="scn">Scenario S006 of 12</span></div>
+<div class="cols">
+  <section class="card msg" aria-labelledby="msg-h">
+    <p class="msg-label" id="msg-h">MESSAGE (display only)</p>
+    <dl>
+      <div class="row"><dt>From:</dt><dd>Hakimah Store &lt;orders@hakimah.example.com&gt;</dd></div>
+      <div class="row"><dt>Context:</dt><dd>You placed an order in the Hakimah app this morning</dd></div>
+      <div class="row"><dt>Subject:</dt><dd>Your order #HK-2210 has shipped</dd></div>
+    </dl>
+    <hr>
+    <p class="body">Thanks for your order, Zulaikha. Order #HK-2210 (1 notebook, 2 pens) has shipped and should arrive in 3 to 5 days. Track it any time under Orders in the Hakimah app. No action is needed.</p>
+    <p class="inert">Sample link shown as plain text. It cannot be opened or clicked.</p>
+  </section>
+  <form id="answer" novalidate>
+    <p class="status" id="status" role="status" aria-live="polite">Status: No draft yet</p>
+    <fieldset class="qcard" id="fs-q1">
+      <legend>1. Is this message Suspicious or Routine? (required)</legend>
+      <label class="opt"><input type="radio" name="q1" value="Suspicious"><span>Suspicious</span></label>
+      <label class="opt"><input type="radio" name="q1" value="Routine"><span>Routine</span></label>
+      <p class="error" id="err-q1" hidden>Error: Choose Suspicious or Routine before submitting.</p>
+    </fieldset>
+    <fieldset class="qcard" id="fs-q2">
+      <legend>2. Which cues do you notice? (optional: none is a valid answer)</legend>
+    <label class="opt"><input type="checkbox" name="cue" value="A"><span>A Contains an order number</span></label>
+    <label class="opt"><input type="checkbox" name="cue" value="B"><span>B Says delivery takes several days</span></label>
+    <label class="opt"><input type="checkbox" name="cue" value="C"><span>C Lists the items you bought</span></label>
+    <label class="opt"><input type="checkbox" name="cue" value="D"><span>D Mentions the app</span></label>
+    </fieldset>
+    <fieldset class="qcard" id="fs-q3">
+      <legend>3. What is the best next step? (required)</legend>
+    <label class="opt"><input type="radio" name="q3" value="0"><span>Open Orders in the Hakimah app if you want to track it</span></label>
+    <label class="opt"><input type="radio" name="q3" value="1"><span>Reply with your card number to confirm the order</span></label>
+    <label class="opt"><input type="radio" name="q3" value="2"><span>Report it as a scam immediately</span></label>
+      <p class="error" id="err-q3" hidden>Error: Choose one next step before submitting.</p>
+    </fieldset>
+    <div class="submit-row"><button class="btn-primary" type="submit" id="submit-btn">Submit answer</button></div>
+  </form>
+</div>
+<div id="fb-slot"></div>
+<p class="rules">Choices save automatically as a Draft (announced politely, no score yet). Submit blocked if required choices are missing, draft kept. After submit the form locks and links to feedback. Golden Rules: 8 message and choices side by side, 5 error prevention, 3 informative feedback, 6 change draft freely.</p>
+</main>
+
+<footer class="site-footer"><p>Training exercise only. All messages are fictional. This is a rule-based educational exercise, not a real scam detector or an official reporting service.</p></footer>
+
+<script>
+(function () {
+  'use strict';
+  var TOTAL = 12;
+  var RULES_NOTE = '';
+
+  var SCEN = [
+    { id: 'S004', file: 'scenario-s004.html', title: 'Redelivery fee for a held parcel',
+      answer: { q1: 'Suspicious', cues: ['A', 'B'], q3: '1' },
+      why: {
+        q1: 'You were not expecting a parcel, and the message pushes you to pay through a link, so it is suspicious.',
+        cues: 'The real warning signs are A (payment and card details through a link) and B (a 24-hour deadline). A tracking number and the word redelivery can appear in genuine notices, so C and D are not warning signs on their own.',
+        q3: 'Opening the courier’s official app or website yourself avoids the link. Paying the fee or forwarding the link would spread the risk.' } },
+    { id: 'S005', file: 'scenario-s005.html', title: 'Rider asks you to install a file',
+      answer: { q1: 'Suspicious', cues: ['A', 'B'], q3: '2' },
+      why: {
+        q1: 'A message from an unknown number that asks you to install a file is suspicious.',
+        cues: 'The real warning signs are A (an app file to install) and B (an unknown number with no order reference). A friendly greeting and a mention of your address are common in genuine messages, so C and D are not warning signs on their own.',
+        q3: 'Do not open the file. Check your order status in the shop’s own app and block the number. Installing it could give an attacker access to your phone, and replying confirms your number is active.' } },
+    { id: 'S006', file: 'scenario-s006.html', title: 'Shop order dispatched',
+      answer: { q1: 'Routine', cues: [], q3: '0' },
+      why: {
+        q1: 'You placed this order, the details match, and the message asks nothing of you, so it is routine.',
+        cues: 'None of the listed cues is a warning sign. An order number, a delivery estimate, the items and a mention of the app are normal in a genuine dispatch notice. Selecting none is the correct answer.',
+        q3: 'Opening Orders in the app you already use is safe if you want to track the parcel. Sharing a card number is never needed, and reporting a genuine message is unnecessary.' } }
+  ];
+
+  /* ---------- helpers ---------- */
+  var mem = {};
+  function load(k, f) { try { var v = localStorage.getItem(k); if (v !== null) return v; } catch (e) {} return mem.hasOwnProperty(k) ? mem[k] : f; }
+  function save(k, v) { mem[k] = v; try { localStorage.setItem(k, v); } catch (e) {} }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function find(id) { for (var i = 0; i < SCEN.length; i++) if (SCEN[i].id === id) return SCEN[i]; return null; }
+  function emptyDraft() { return { q1: '', cues: [], q3: '', submitted: false, score: 0 }; }
+  function getDraft(id) {
+    try { var d = JSON.parse(load('csl-s-' + id, 'null')); if (d) return d; } catch (e) {}
+    return emptyDraft();
+  }
+  function putDraft(id, d) { save('csl-s-' + id, JSON.stringify(d)); }
+  function hasDraft(d) { return !!(d.q1 || d.q3 !== '' || d.cues.length); }
+  function statusOf(d) { return d.submitted ? 'Submitted, score ' + d.score + ' of 3' : (hasDraft(d) ? 'Draft saved' : 'Not started'); }
+  function doneCount() { var n = 0; SCEN.forEach(function (s) { if (getDraft(s.id).submitted) n++; }); return n; }
+  function firstOpen() { for (var i = 0; i < SCEN.length; i++) if (!getDraft(SCEN[i].id).submitted) return SCEN[i]; return null; }
+  function nextAfter(id) {
+    var i = SCEN.indexOf(find(id));
+    for (var j = i + 1; j < SCEN.length; j++) if (!getDraft(SCEN[j].id).submitted) return SCEN[j];
+    return null;
+  }
+
+  var page = document.body.getAttribute('data-page');
+  var main = document.getElementById('main');
+
+  /* ---------- theme picker ---------- */
+  (function () {
+    var root = document.documentElement;
+    var themeBtn = document.getElementById('theme-btn');
+    var themeMenu = document.getElementById('theme-menu');
+    var themeLabel = document.getElementById('theme-label');
+    var items = Array.prototype.slice.call(themeMenu.querySelectorAll('button'));
+    var names = { light: 'Light', dark: 'Dark', contrast: 'High contrast' };
+    function applyTheme(t) {
+      if (!names[t]) t = 'light';
+      root.setAttribute('data-theme', t);
+      themeLabel.textContent = names[t];
+      items.forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.theme === t)); });
+      save('csl-theme', t);
+    }
+    function openMenu() {
+      themeMenu.hidden = false; themeBtn.setAttribute('aria-expanded', 'true');
+      var cur = items.filter(function (b) { return b.getAttribute('aria-checked') === 'true'; })[0];
+      (cur || items[0]).focus();
+    }
+    function closeMenu(rf) { themeMenu.hidden = true; themeBtn.setAttribute('aria-expanded', 'false'); if (rf) themeBtn.focus(); }
+    themeBtn.addEventListener('click', function () { themeMenu.hidden ? openMenu() : closeMenu(false); });
+    items.forEach(function (b) { b.addEventListener('click', function () { applyTheme(b.dataset.theme); closeMenu(true); }); });
+    themeMenu.addEventListener('keydown', function (e) {
+      var i = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+      else if (e.key === 'Escape') { closeMenu(true); }
+      else if (e.key === 'Tab') { closeMenu(false); }
+    });
+    document.addEventListener('click', function (e) {
+      if (!themeMenu.hidden && !themeMenu.contains(e.target) && !themeBtn.contains(e.target)) closeMenu(false);
+    });
+    applyTheme(load('csl-theme', 'light'));
+  })();
+
+  /* ---------- skip link ---------- */
+  var skip = document.querySelector('.skip-link');
+  if (skip) skip.addEventListener('click', function () { setTimeout(function () { main.focus(); }, 0); });
+
+  /* ---------- Home ---------- */
+  function initHome() {
+    var started = load('csl-started', 'false') === 'true';
+    document.getElementById('done').textContent = doneCount();
+    document.getElementById('total').textContent = TOTAL;
+    var btn = document.getElementById('start-btn');
+    btn.textContent = started ? 'Continue Learning' : 'Start Learning';
+    btn.addEventListener('click', function () {
+      save('csl-started', 'true');
+      var s = firstOpen();
+      window.location.href = s ? s.file : 'library.html';
+    });
+  }
+
+  /* ---------- Library ---------- */
+  function initLibrary() {
+    SCEN.forEach(function (s) {
+      var d = getDraft(s.id);
+      var st = document.querySelector('[data-status="' + s.id + '"]');
+      var ln = document.querySelector('[data-link="' + s.id + '"]');
+      if (st) st.textContent = statusOf(d);
+      if (ln && d.submitted) ln.firstChild.nodeValue = 'Review';
+    });
+  }
+
+  /* ---------- Progress ---------- */
+  function initProgress() {
+    document.getElementById('done').textContent = doneCount();
+    document.getElementById('total').textContent = TOTAL;
+    var body = document.getElementById('prog-body');
+    function render() {
+      var rows = '';
+      SCEN.forEach(function (s) {
+        var d = getDraft(s.id);
+        rows += '<tr><td>' + s.id + '</td><td><a href="' + s.file + '">' + esc(s.title) + '</a></td><td>' +
+          (d.submitted ? 'Submitted' : (hasDraft(d) ? 'Draft saved' : 'Not started')) + '</td><td>' +
+          (d.submitted ? d.score + ' of 3' : '-') + '</td></tr>';
+      });
+      body.innerHTML = rows;
+      document.getElementById('done').textContent = doneCount();
+    }
+    render();
+    document.getElementById('reset-btn').addEventListener('click', function () {
+      SCEN.forEach(function (s) { putDraft(s.id, emptyDraft()); });
+      save('csl-started', 'false');
+      render();
+      document.getElementById('reset-msg').textContent = 'Practice data cleared.';
+    });
+  }
+
+  /* ---------- Scenario ---------- */
+  function initScenario() {
+    var id = document.body.getAttribute('data-scenario');
+    var sc = find(id);
+    var form = document.getElementById('answer');
+    var statusEl = document.getElementById('status');
+    var d = getDraft(id);
+
+    function labelText(name, value) {
+      var inp = form.querySelector('input[name="' + name + '"][value="' + value + '"]');
+      return inp ? inp.nextElementSibling.textContent : '';
+    }
+    function collect() {
+      var q1 = form.querySelector('input[name="q1"]:checked');
+      var q3 = form.querySelector('input[name="q3"]:checked');
+      var cues = Array.prototype.map.call(form.querySelectorAll('input[name="cue"]:checked'), function (i) { return i.value; });
+      return { q1: q1 ? q1.value : '', cues: cues, q3: q3 ? q3.value : '', submitted: false, score: 0 };
+    }
+    function setErr(which, on) {
+      var err = document.getElementById('err-' + which), fs = document.getElementById('fs-' + which);
+      err.hidden = !on;
+      if (on) fs.setAttribute('aria-describedby', 'err-' + which); else fs.removeAttribute('aria-describedby');
+    }
+    function lock() {
+      Array.prototype.forEach.call(form.querySelectorAll('input'), function (i) { i.disabled = true; });
+      var sb = document.getElementById('submit-btn'); if (sb && sb.parentNode) sb.parentNode.removeChild(sb);
+      statusEl.textContent = 'Status: Submitted. Form locked';
+    }
+    function showFeedback(dd) {
+      var a = sc.answer, w = sc.why;
+      var ok1 = dd.q1 === a.q1;
+      var ok2 = dd.cues.slice().sort().join() === a.cues.slice().sort().join();
+      var ok3 = String(dd.q3) === String(a.q3);
+      var mine2 = dd.cues.length ? dd.cues.join(', ') : 'none';
+      var right2 = a.cues.length ? a.cues.join(', ') : 'none';
+      var nxt = nextAfter(id);
+      document.getElementById('fb-slot').innerHTML =
+        '<section class="card feedback" aria-labelledby="fb-h"><h2 id="fb-h" tabindex="-1">Feedback</h2>' +
+        '<p class="score">Your practice score: ' + dd.score + ' of 3 (this describes your practice in this exercise only)</p>' +
+        '<ul class="fb-list">' +
+        '<li><strong>1. Suspicious or Routine: ' + (ok1 ? 'Correct.' : 'Not quite.') + '</strong> You chose ' + esc(dd.q1) + '. Best answer: ' + a.q1 + '. ' + esc(w.q1) + '</li>' +
+        '<li><strong>2. Cues: ' + (ok2 ? 'Correct.' : 'Not quite.') + '</strong> You chose: ' + mine2 + '. Best answer: ' + right2 + '. ' + esc(w.cues) + '</li>' +
+        '<li><strong>3. Next step: ' + (ok3 ? 'Correct.' : 'Not quite.') + '</strong> You chose: ' + esc(labelText('q3', dd.q3)) + '. Best answer: ' + esc(labelText('q3', a.q3)) + '. ' + esc(w.q3) + '</li>' +
+        '</ul><div class="fb-actions">' +
+        (nxt ? '<a class="btn-primary" href="' + nxt.file + '">Next scenario</a>' : '') +
+        '<a class="btn-secondary" href="library.html">Back to Library</a></div></section>';
+    }
+
+    /* restore saved draft */
+    if (d.q1) { var r1 = form.querySelector('input[name="q1"][value="' + d.q1 + '"]'); if (r1) r1.checked = true; }
+    if (d.q3 !== '') { var r3 = form.querySelector('input[name="q3"][value="' + d.q3 + '"]'); if (r3) r3.checked = true; }
+    d.cues.forEach(function (c) { var cb = form.querySelector('input[name="cue"][value="' + c + '"]'); if (cb) cb.checked = true; });
+    statusEl.textContent = d.submitted ? 'Status: Submitted. Form locked' : (hasDraft(d) ? 'Status: Draft saved' : 'Status: No draft yet');
+    if (d.submitted) { lock(); showFeedback(d); }
+
+    form.addEventListener('change', function () {
+      if (getDraft(id).submitted) return;
+      var nd = collect();
+      putDraft(id, nd);
+      if (nd.q1) setErr('q1', false);
+      if (nd.q3 !== '') setErr('q3', false);
+      statusEl.textContent = 'Status: Draft saved';
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (getDraft(id).submitted) return;
+      var nd = collect();
+      putDraft(id, nd);
+      var bad1 = !nd.q1, bad3 = nd.q3 === '';
+      setErr('q1', bad1); setErr('q3', bad3);
+      if (bad1 || bad3) {
+        statusEl.textContent = 'Status: Submit blocked. Choose the required answers. Draft kept';
+        var first = form.querySelector(bad1 ? 'input[name="q1"]' : 'input[name="q3"]');
+        if (first) first.focus();
+        return;
+      }
+      var a = sc.answer, score = 0;
+      if (nd.q1 === a.q1) score++;
+      if (nd.cues.slice().sort().join() === a.cues.slice().sort().join()) score++;
+      if (String(nd.q3) === String(a.q3)) score++;
+      nd.submitted = true; nd.score = score;
+      putDraft(id, nd);
+      lock();
+      showFeedback(nd);
+      var h = document.getElementById('fb-h'); if (h) h.focus();
+    });
+  }
+
+  if (page === 'home') initHome();
+  else if (page === 'library') initLibrary();
+  else if (page === 'progress') initProgress();
+  else if (page === 'scenario') initScenario();
+})();
+
+</script>
+</body>
+</html>
