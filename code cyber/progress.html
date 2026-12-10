@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Progress | CyberSafe Lab</title>
+  <link rel="stylesheet" href="s7.css">
+  <link rel="stylesheet" href="progress.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">CyberSafe Lab</a>
+
+      <button id="menu-btn" class="ctl menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="/CyberSafe-Scam/HomePage/Home.html">Home</a></li>
+          <li><a href="index.html">Library</a></li>
+          <li><a href="progress.html" aria-current="page">My Progress</a></li>
+          <li><a href="about.html">About and Help</a></li>
+        </ul>
+      </nav>
+
+      <div class="theme-picker">
+        <button id="theme-btn" class="ctl" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu">
+          <span class="theme-word">Theme: </span><span id="theme-label">Light</span> <span aria-hidden="true" class="chev">v</span>
+        </button>
+        <ul id="theme-menu" class="theme-menu" role="menu" hidden>
+          <li role="none"><button role="menuitemradio" aria-checked="true" data-theme="light" type="button">Light</button></li>
+          <li role="none"><button role="menuitemradio" aria-checked="false" data-theme="dark" type="button">Dark</button></li>
+          <li role="none"><button role="menuitemradio" aria-checked="false" data-theme="contrast" type="button">High contrast</button></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+
+  <main id="main" class="progress-main" tabindex="-1">
+    <h1 class="progress-title">My Progress</h1>
+
+    <div id="attemptBanner" class="top-status-banner" role="status" aria-live="polite">
+      Incomplete attempt: 2 of 12 scenarios submitted. (With none submitted this area shows Not started and guidance.)
+    </div>
+
+    <section class="stats-row" aria-label="Overall Progress Summary">
+      <div class="stat-box">
+        <span class="stat-label">Submitted</span>
+        <strong id="statSubmitted" class="stat-number">2 of 12</strong>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Points</span>
+        <strong id="statPoints" class="stat-number">16 of 20</strong>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Percentage</span>
+        <strong id="statPercent" class="stat-number">80.0%</strong>
+      </div>
+    </section>
+
+    <section class="progress-section" aria-labelledby="cat-heading">
+      <h2 id="cat-heading" class="sub-heading">Category breakdown</h2>
+      <div class="table-container">
+        <table class="breakdown-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Submitted</th>
+              <th>Points</th>
+              <th>Percentage</th>
+            </tr>
+          </thead>
+          <tbody id="categoryBody">
+            <tr>
+              <td>Account Alerts</td>
+              <td>2 of 3</td>
+              <td>16 of 20</td>
+              <td>80.0%</td>
+            </tr>
+            <tr>
+              <td>Parcel Messages</td>
+              <td>0 of 3</td>
+              <td>0 of 0</td>
+              <td>Not started</td>
+            </tr>
+            <tr>
+              <td>Job Offers</td>
+              <td>0 of 3</td>
+              <td>0 of 0</td>
+              <td>Not started</td>
+            </tr>
+            <tr>
+              <td>Campus Notices</td>
+              <td>0 of 3</td>
+              <td>0 of 0</td>
+              <td>Not started</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="progress-section" aria-labelledby="review-heading">
+      <h2 id="review-heading" class="sub-heading">Review submitted scenarios</h2>
+      <div id="reviewList" class="btn-group">
+        <a href="scenario-s001.html" class="btn-white">Review S001</a>
+        <a href="scenario-s002.html" class="btn-white">Review S002</a>
+      </div>
+    </section>
+
+    <div class="btn-group action-buttons">
+      <button type="button" id="printBtn" class="btn-purple">Print Report</button>
+      <button type="button" id="resetBtn" class="btn-white">Reset Demo</button>
+    </div>
+
+    <div class="bottom-rules-banner">
+      Totals are recomputed from stored responses, never stored as editable numbers. Reset Demo opens a confirmation dialog (see Reset dialog frame). Golden Rules: 6 reversible (cancel reset), 7 user control, 1 same score format everywhere.
+    </div>
+  </main>
+
+  <dialog id="resetDialog" class="reset-dialog" aria-labelledby="resetTitle">
+    <h3 id="resetTitle">Reset demo progress?</h3>
+    <p>This will clear all saved scenario responses and reset your progress to 0 of 12. This action cannot be undone.</p>
+    <div class="dialog-actions">
+      <button type="button" id="cancelResetBtn" class="btn-white">Cancel</button>
+      <button type="button" id="confirmResetBtn" class="btn-purple">Yes, Reset</button>
+    </div>
+  </dialog>
+
+  <footer class="progress-footer">
+    <p>Training exercise only. All messages are fictional. This is a rule-based educational exercise, not a real scam detector or an official reporting service.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="progress.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scenario S007 | CyberSafe Lab</title>
+  <link rel="stylesheet" href="s7.css">
+</head>
+<body>
+  <div class="skip-bar">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <span class="skip-hint">Visible on keyboard focus</span>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">CyberSafe Lab</a>
+
+      <button id="menu-btn" class="ctl menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="/CyberSafe-Scam/HomePage/Home.html">Home</a></li>
+          <li><a href="index.html" aria-current="page">Library</a></li>
+          <li><a href="progress.html">My Progress</a></li>
+          <li><a href="about.html">About and Help</a></li>
+        </ul>
+      </nav>
+
+      <div class="theme-picker">
+        <button id="theme-btn" class="ctl" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu">
+          <span class="theme-word">Theme: </span><span id="theme-label">Light</span> <span aria-hidden="true" class="chev">v</span>
+        </button>
+        <ul id="theme-menu" class="theme-menu" role="menu" hidden>
+          <li role="none"><button role="menuitemradio" aria-checked="true" data-theme="light" type="button">Light</button></li>
+          <li role="none"><button role="menuitemradio" aria-checked="false" data-theme="dark" type="button">Dark</button></li>
+          <li role="none"><button role="menuitemradio" aria-checked="false" data-theme="contrast" type="button">High contrast</button></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <a href="index.html" class="back-link">&lt; Back to Library</a>
+
+    <div class="title-row">
+      <h1>Easy daily pay for liking videos</h1>
+      <span class="badge">Training Example</span>
+      <span class="scenario-meta">Scenario S007 of 12</span>
+    </div>
+
+    <div class="workspace-grid">
+      
+      <section class="card" aria-label="Suspicious Message Display">
+        <div class="message-label">MESSAGE (display only)</div>
+        <div class="message-meta">
+          <p><strong>From:</strong> +6012 5550 0166 (unknown, chat app)</p>
+          <p><strong>Context:</strong> You have never contacted this person.</p>
+          <p><strong>Subject:</strong> (Chat) Part-time task job</p>
+        </div>
+        <div class="message-body">
+          Hello! Earn RM300 per day liking videos, 20 minutes only. No experience needed. Pay a RM50 registration deposit today to reserve your slot, then join our Telegram group for tasks.
+        </div>
+        <div class="plain-link-box">
+          Sample link shown as plain text. It cannot be opened or clicked.
+        </div>
+      </section>
+
+      <div>
+        <div id="statusText" class="status-text" role="status" aria-live="polite">Status: Draft saved</div>
+        
+        <form id="quizForm" data-scenario="S007" onsubmit="handleSubmit(event)">
+          
+          <div class="card question-card">
+            <div class="question-title">1. Is this message Suspicious or Routine? (required)</div>
+            <label class="option-label">
+              <input type="radio" name="q1" value="Suspicious" checked onchange="saveDraft()">
+              Suspicious
+            </label>
+            <label class="option-label">
+              <input type="radio" name="q1" value="Routine" onchange="saveDraft()">
+              Routine
+            </label>
+            <div id="q1Error" class="error-msg">Error: Please classify the message before submitting.</div>
+          </div>
+
+          <div class="card question-card">
+            <div class="question-title">2. Which cues do you notice? (optional: none is a valid answer)</div>
+            <label class="option-label">
+              <input type="checkbox" name="q2" value="A" checked onchange="saveDraft()">
+              A Asks you to pay money to get the job
+            </label>
+            <label class="option-label">
+              <input type="checkbox" name="q2" value="B" onchange="saveDraft()">
+              B Very high pay for very easy work
+            </label>
+            <label class="option-label">
+              <input type="checkbox" name="q2" value="C" onchange="saveDraft()">
+              C Mentions a Telegram group
+            </label>
+            <label class="option-label">
+              <input type="checkbox" name="q2" value="D" onchange="saveDraft()">
+              D Says no experience is needed
+            </label>
+          </div>
+
+          <div class="card question-card">
+            <div class="question-title">3. What is the best next step? (required)</div>
+            <label class="option-label">
+              <input type="radio" name="q3" value="pay" aria-describedby="q3Error" onchange="saveDraft()">
+              Pay RM50 to reserve a slot
+            </label>
+            <label class="option-label">
+              <input type="radio" name="q3" value="join" aria-describedby="q3Error" onchange="saveDraft()">
+              Join the group just to look around
+            </label>
+            <label class="option-label">
+              <input type="radio" name="q3" value="block" aria-describedby="q3Error" onchange="saveDraft()">
+              Do not pay. Block and report the sender
+            </label>
+            <div id="q3Error" class="error-msg visible">
+              Error: Choose one next step before submitting. (shown beside the field; linked with aria-describedby)
+            </div>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn-submit">Submit answer</button>
+        </form>
+
+        <div id="feedbackBox" class="feedback-box"></div>
+      </div>
+
+    </div>
+
+    <div class="info-banner">
+      Choices save automatically as a Draft (announced politely, no score yet). Submit blocked if required choices are missing, draft kept. After submit the form locks and links to feedback. Golden Rules: 8 message and choices side by side, 5 error prevention, 3 informative feedback, 6 change draft freely.
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Training exercise only. All messages are fictional. This is a rule-based educational exercise, not a real scam detector or an official reporting service.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
