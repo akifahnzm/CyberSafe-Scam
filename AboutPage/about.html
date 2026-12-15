@@ -34,7 +34,7 @@
     a { color: inherit; }
     :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-    /* Bar Ungu Paling Atas ([Skip to main content] [visible on keyboard focus]) */
+    /* Bar Ungu Paling Atas */
     .skip-bar {
       background: var(--tint);
       border-bottom: 1px solid var(--border);
@@ -51,7 +51,7 @@
       color: var(--brand);
     }
 
-    /* Header (100% seragam dengan Home.html, scenario.html & progress.html kawan kamu) */
+    /* Header */
     .site-header { background: var(--surface); border: 1px solid var(--border); border-left: 0; border-right: 0; }
     .header-inner { display: flex; align-items: center; gap: 28px; min-height: 128px; padding: 0 47px; flex-wrap: wrap; }
     .brand { color: var(--brand); font-weight: 600; font-size: 1.1rem; text-decoration: none; }
@@ -101,7 +101,7 @@
     .card h2 { font-size: 1.05rem; font-weight: 700; margin: 0 0 8px; }
     .card p { font-size: 0.88rem; margin: 0; line-height: 1.5; }
 
-    /* Jadual Team Members (Bootstrap .table + garis grid penuh) */
+    /* Jadual Team Members */
     .table-wrap {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -113,7 +113,7 @@
       --bs-table-color: var(--text);
       --bs-table-bg: transparent;
       --bs-table-border-color: var(--border);
-      min-width: 520px;
+      min-width: 580px;
       margin: 0;
       table-layout: fixed;
       font-size: 0.85rem;
@@ -125,7 +125,6 @@
     }
     .table th { font-weight: 700; }
 
-    /* Hilangkan double border paling luar supaya bucu bulat kekal kemas */
     .table thead tr th:first-child,
     .table tbody tr td:first-child { border-left: 0; }
     .table thead tr th:last-child,
@@ -201,36 +200,36 @@
           <caption class="visually-hidden">Team members and contributions</caption>
           <thead>
             <tr>
-              <th scope="col">Name</th>
-              <th scope="col">Student ID</th>
-              <th scope="col">Role</th>
-              <th scope="col">Contribution</th>
+              <th scope="col" style="width: 22%;">Name</th>
+              <th scope="col" style="width: 18%;">Student ID</th>
+              <th scope="col" style="width: 24%;">Role</th>
+              <th scope="col" style="width: 36%;">Contribution</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Siti</td>
-              <td>[ID]</td>
-              <td>paling function</td>
-              <td>[Contribution]</td>
+              <td>Zulaikha</td>
+              <td>2026139113</td>
+              <td>empty</td>
+              <td>empty</td>
             </tr>
             <tr>
               <td>Nurakifah</td>
-              <td>[ID]</td>
-              <td>[Role]</td>
-              <td>[Contribution]</td>
+              <td>2026131979</td>
+              <td>empty</td>
+              <td>empty</td>
             </tr>
             <tr>
               <td>Naufal Amzari</td>
-              <td>[ID]</td>
-              <td>[Role]</td>
-              <td>[Contribution]</td>
+              <td>2026120125</td>
+              <td>empty </td>
+              <td>empty</td>
             </tr>
             <tr>
               <td>Naufal Sahidan</td>
-              <td>[ID]</td>
-              <td>[Role]</td>
-              <td>[Contribution]</td>
+              <td>2026124709</td>
+              <td>empty </td>
+              <td>empty</td>
             </tr>
           </tbody>
         </table>
@@ -239,7 +238,7 @@
 
     <section class="card">
       <h2>Credits, versions and sources</h2>
-      <p>Framework and versions: [to be recorded]. Content sources: NIST phishing guidance, CISA, FTC. Any permitted AI assistance: [to be disclosed].</p>
+      <p><strong>Framework and versions:</strong> HTML5, CSS3, Vanilla JavaScript (ES6+), and Bootstrap v5.3.3. <strong>Content sources:</strong> NIST Phishing Guidance, CISA (Cybersecurity and Infrastructure Security Agency), and FTC (Federal Trade Commission) Consumer Advice. <strong>Permitted AI assistance:</strong> Used for code debugging, Bootstrap responsive layout refinement, and grammar/copywriting review.</p>
     </section>
   </main>
 
