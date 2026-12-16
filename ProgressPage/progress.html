@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>CyberSafe Lab | My Progress</title>
-
+    <!--[BOOTSTRAP 1] Bootstrap 5.3.3 CSS (CDN)-->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
             integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <style>
@@ -33,10 +33,12 @@
         a { color: inherit; }
         :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
+        /* Skip link */
         .skip-link { position: absolute; left: -9999px; top: 8px; z-index: 20; padding: 8px 12px;
             background: var(--surface); color: var(--brand); border: 2px solid var(--brand); }
         .skip-link:focus { left: 8px; }
         
+        /* Header*/
         .site-header { background: var(--surface); border: 1px solid var(--border); border-left: 0; border-right: 0; }
         .header-inner { display: flex; align-items: center; gap: 28px; min-height: 128px; padding: 0 47px; flex-wrap: wrap; }
         .brand { color: var(--brand); font-weight: 600; font-size: 1.1rem; text-decoration: none; }
@@ -59,10 +61,12 @@
         .theme-menu button[aria-checked="true"] { font-weight: 600; color: var(--brand); }
         .theme-menu button[aria-checked="true"]::after { content: " \2713"; }
 
+        /* Main */
         main { padding: 40px 47px 40px; max-width: 1312px; margin: 0 auto; outline: none; }
         h1 { font-size: 2rem; line-height: 1.15; margin: 10px 0 22px; font-weight: 700; }
         .section-title { font-size: 1.25rem; line-height: 1.2; font-weight: 700; margin: 24px 0 16px; }
 
+        /* Yellow Status Banner*/
         .banner { margin: 0; padding: 9px 12px; font-size: 0.8rem; font-weight: 600; background: var(--warn-bg);
         border: 1px solid var(--warn-bg); border-radius: 4px; }
         [data-theme="contrast"] .banner { border-color: var(--border); }
@@ -114,7 +118,7 @@
 <body>
     <a class="skip-link d-print-none" href="#main">Skip to main content</a>
 
-    <header class="site-header d-print-none">
+    <header class="site-header d-print-none"> <!-- [BOOTSTRAP 6] d-print-none-->
         <div class="header-inner">
             <a class="brand" href="index.html">CyberSafe Lab</a>
             <nav aria-label="Main">
@@ -146,8 +150,9 @@
 
         <p class="banner" id="banner" role="status" aria-live="polite"></p>
 
-        <div class="stats row">
-            <div class="col-md-4">
+        <!--Summary Cards-->
+        <div class="stats row"> <!-- [BOOTSTRAP 2] row-->
+            <div class="col-md-4"> <!-- [BOOTSTRAP 2] col-->
                 <div class="card">
                     <p class="stat-label">Submitted</p>
                     <p class="stat-value" id="stat-submitted"></p>
@@ -168,8 +173,8 @@
         </div>
 
         <h2 class="section-title">Category breakdown</h2>
-        <div class="table-wrap table-responsive">
-            <table class="table">
+        <div class="table-wrap table-responsive"> <!-- [BOOTSTRAP 3] table-responsive-->
+            <table class="table"> <!-- [BOOTSTRAP 3] table-->
                 <caption class="visually-hidden">Progress by category</caption>
                 <thead>
                     <tr>
@@ -200,39 +205,38 @@
     </footer>
 
     <script>
-        const TOTAL = 12;
+        const TOTAL = 6;
         const POINTS_PER_SCENARIO = 10;
-        const categories = ["Account Alerts", "Parcel Messages", "Job Offers", "Campus Notices"];
+        const categories = ["Account Alerts", "Parcel Messages", "Job Offers"];
 
         const scenarios = [
-            { id: "S001", category: "Account Alerts", answer: { cls: "Suspicious", cues: "AB", action: 2 } },
-            { id: "S002", category: "Account Alerts", answer: { cls: "Routine", cues: "", action: 2 } },
-            { id: "S003", category: "Account Alerts",  answer: { cls: "Suspicious", cues: "",   action: 2 } },
-            { id: "S004", category: "Parcel Messages", answer: { cls: "Suspicious", cues: "",   action: 2 } },
-            { id: "S005", category: "Parcel Messages", answer: { cls: "Routine",    cues: "",   action: 2 } },
-            { id: "S006", category: "Parcel Messages", answer: { cls: "Suspicious", cues: "",   action: 2 } },
-            { id: "S007", category: "Job Offers",      answer: { cls: "Suspicious", cues: "",   action: 2 } },
-            { id: "S008", category: "Job Offers",      answer: { cls: "Routine",    cues: "",   action: 2 } },
-            { id: "S009", category: "Job Offers",      answer: { cls: "Suspicious", cues: "",   action: 2 } },
-            { id: "S010", category: "Campus Notices",  answer: { cls: "Routine",    cues: "",   action: 2 } },
-            { id: "S011", category: "Campus Notices",  answer: { cls: "Suspicious", cues: "",   action: 2 } },
-            { id: "S012", category: "Campus Notices",  answer: { cls: "Routine",    cues: "",   action: 2 } }
+            { id: "S001", category: "Account Alerts", answer: { cls: "Suspicious",  cues: "AB",  action: 2 } },
+            { id: "S002", category: "Account Alerts", answer: { cls: "Routine",     cues: "AD",  action: 1 } },
+            { id: "S003", category: "Parcel Messages", answer: { cls: "Suspicious", cues: "AB",  action: 1 } },
+            { id: "S004", category: "Parcel Messages", answer: { cls: "Suspicious", cues: "AB",  action: 2 } },
+            { id: "S005", category: "Job Offers",      answer: { cls: "Suspicious", cues: "ABCD",action: 2 } },
+            { id: "S006", category: "Job Offers",      answer: { cls: "Suspicious", cues: "AB",   action: 1 } },
+            
+            
         ];
 
+        // Read the stored answers
         function isSubmitted(i) {
             return localStorage.getItem('csl-s' + i + '-done') === 'yes';
         }
 
+        // Score one submitted scenario by comparing the stored answer with the correct answer
         function scoreScenario(i) {
             const key = 'csl-s' + i + '-';
             const correct = scenarios[i].answer;
             let points = 0;
             if (localStorage.getItem(key + 'cls') === correct.cls) { points = points + 4; }
-            if ((localStorage.getItem(key + 'cues') || "") === correct.cues) { points = points + 2; }
-            if (Number(localStorage.getItem(key + 'action') || "") === correct.action) { points = points + 4; }
+            if ((localStorage.getItem(key + 'cues') || "") === correct.cues) { points = points + 4; }
+            if ((localStorage.getItem(key + 'action') || "") === String(correct.action)) { points = points + 2; }
             return points;
         }
 
+        //One score format everyhwhere
         function formatOf(part, whole) {
             return part + " of " + whole;
         }
@@ -241,6 +245,7 @@
             return (points / max * 100).toFixed(1) + "%";
         }
 
+        // recompute everything and show it
         function render() {
             const rows = [];
             for (let c = 0; c < categories.length; c++) {
@@ -268,20 +273,23 @@
             }
             const maxAll = submittedAll * POINTS_PER_SCENARIO;
 
+            // Banner Message (3 cases)
             let message = "";
             if (submittedAll === 0) {
                 message = "Not started: no scenarios submitted yet. Open the Library, answer a scenario and press Submit. Your totals will appear here.";
             } else if (submittedAll < TOTAL) {
-                message = "Incomplete attempt: " + submittedAll + " of " + TOTAL + " scenarios submitted. (With none submitted this area shows Not started and guidance.)";
+                message = "Incomplete attempt: " + submittedAll + " of " + TOTAL + " scenarios submitted.";
             } else {
                 message = "Complete: all " + TOTAL + " scenarios submitted.";
             }
             document.getElementById('banner').innerHTML = message;
 
+            // Three Summary cards
             document.getElementById('stat-submitted').innerHTML = formatOf(submittedAll, TOTAL);
             document.getElementById('stat-points').innerHTML = formatOf(pointsAll, maxAll);
             document.getElementById('stat-percent').innerHTML = formatPercent(pointsAll, maxAll);
 
+            // Category table (loop + array)
             let tableHtml = "";
             for (let c = 0; c < rows.length; c++) {
                 tableHtml += '<tr>' +
@@ -293,6 +301,7 @@
             }
             document.getElementById('category-rows').innerHTML = tableHtml;
 
+            // Review buttons
             if (reviewHtml === "") {
                 document.getElementById('review-area').innerHTML = 
                     '<p class="empty-note">No submitted scenarios yet. After you submit one, a Review button appears here.</p>';
@@ -303,14 +312,16 @@
 
         function reviewScenario(i) {
             localStorage.setItem('csl-current', i);
-            window.location.href = 'feedback.html';
+            window.location.href = 'Scenario' + (i + 1) + '.html';
         }
 
+        // Print report into pdf file
         function printReport() {
             window.print();
         }
 
         function resetDemo() {
+            // Confirmation first, cancle keep everything
             const sure = confirm("Reset the demo? This clears all saved answers and progress. Choose Cancel to keep everything.");
             if (sure === false) { return; }
             for (let i = 0; i < scenarios.length; i++) {
@@ -323,9 +334,13 @@
             }
             localStorage.removeItem('csl-current');
             localStorage.removeItem('csl-done');
+            localStorage.removeItem('csl-status');
+            localStorage.removeItem('csl-scores');
             render();
         }
 
+
+        // Theme Picker
         function applyTheme(theme) {
             const names = { light: 'Light', dark: 'Dark', contrast: 'High contrast' };
             const ids = ['light', 'dark', 'contrast'];
