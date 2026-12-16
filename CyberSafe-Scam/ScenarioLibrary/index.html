@@ -159,8 +159,8 @@
         }
 
         .grid {
-            display: flex;
-            flex-wrap: wrap;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
             gap: 16px;
             list-style: none;
             padding: 0;
@@ -172,7 +172,6 @@
         }
 
         .card {
-            width: 318px;
             box-sizing: border-box;
             display: flex;
             flex-direction: column;
@@ -314,9 +313,9 @@
             <div class="field">
                 <label for="sort">Sort</label>
                 <select id="sort" onchange="renderLibrary()">
+                    <option value="num">Scenario number</option>
                     <option value="az">Title A to Z</option>
                     <option value="za">Title Z to A</option>
-                    <option value="num">Scenario number</option>
                 </select>
             </div>
 
@@ -344,10 +343,10 @@
             let scenarios = [
             { id: "S001", page: "#", category: "Account Alerts",  title: "Account locked in two hours", keywords: "bank account suspended urgent password verify link" },
             { id: "S002", page: "../ScenarioCase/scenario_3.html",  category: "Account Alerts",  title: "October e-statement ready", keywords: "bank statement available app sign in" },
-            { id: "S004", page: "#",                   category: "Parcel Messages", title: "Redelivery fee for a held parcel",       keywords: "parcel courier depot fee pay link" },
-            { id: "S006", page: "#",                   category: "Parcel Messages", title: "Shop order dispatched",                  keywords: "order dispatched tracking parcel app" },
-            { id: "S007", page: "#",                   category: "Job Offers",      title: "Easy daily pay for liking videos",       keywords: "job pay videos deposit task recruiter" },
-            { id: "S009", page: "#",                   category: "Job Offers",      title: "Interview invitation after you applied", keywords: "interview applied designer portfolio time" }
+            { id: "S003", page: "#", category: "Parcel Messages", title: "Redelivery fee for a held parcel", keywords: "parcel courier depot fee pay link" },
+            { id: "S004", page: "#", category: "Parcel Messages", title: "Shop order dispatched", keywords: "order dispatched tracking parcel app" },
+            { id: "S005", page: "#", category: "Job Offers", title: "Easy daily pay for liking videos", keywords: "job pay videos deposit task recruiter" },
+            { id: "S006", page: "#", category: "Job Offers", title: "Interview invitation after you applied", keywords: "interview applied designer portfolio time" }
         ];
 
         // Label, button text and badge style for each progress status
@@ -455,7 +454,7 @@
             document.getElementById("search").value = "";
             document.getElementById("category").value = "";
             document.getElementById("progress").value = "";
-            document.getElementById("sort").value = "az";
+            document.getElementById("sort").value = "num";
             renderLibrary();
             document.getElementById("search").focus();
         }
