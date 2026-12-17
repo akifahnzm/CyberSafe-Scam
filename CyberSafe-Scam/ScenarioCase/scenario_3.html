@@ -347,15 +347,15 @@
             <a href="/CyberSafe-Scam/ScenarioLibrary/index.html" class="current" aria-current="page">Library</a>
 
             <!-- CHANGE PATH HERE (3): My Progress page -->
-            <a href="#">My Progress</a>
+            <a href="../ProgressPage/progress.html">My Progress</a>
 
             <!-- CHANGE PATH HERE (4): About and Help page -->
-            <a href="#">About and Help</a>
+            <a href="../AboutPage/about.html">About and Help</a>
         </nav>
 
         <select id="theme" aria-label="Theme" onchange="changeTheme()">
-            <option value="Light">Theme: Light</option>
-            <option value="Dark">Theme: Dark</option>
+            <option value="light">Theme: Light</option>
+            <option value="dark">Theme: Dark</option>
         </select>
     </header>
 
@@ -420,13 +420,13 @@
 
             <div class="buttons">
                 <!-- CHANGE PATH HERE (7): next scenario page -->
-                <a class="btn" href="#">Next scenario</a>
+                <a class="btn" href="../ScenarioCase/scenario_4.html">Next scenario</a>
 
                 <!-- CHANGE PATH HERE (8): Library page -->
                 <a class="btn outline" href="/CyberSafe-Scam/ScenarioLibrary/index.html">Back to Library</a>
 
                 <!-- CHANGE PATH HERE (9): My Progress page -->
-                <a class="btn outline" href="#">My Progress</a>
+                <a class="btn outline" href="../ProgressPage/progress.html">My Progress</a>
             </div>
         </section>
     </main>
@@ -503,6 +503,9 @@
             document.getElementById("err3").hidden = true;
 
             localStorage.setItem("status-" + scenario.id, "draft");
+            localStorage.setItem("type-" + scenario.id + getRadioValue("type"));
+            localStorage.setItem("cues-" + scenario.id + getRadioValue("cue").join(","));
+            localStorage.setItem("step-" + scenario.id + getRadioValue("step"));
         }
 
         function getRadioValue(name) {
@@ -599,17 +602,83 @@
             document.getElementById("feedback").scrollIntoView();
         }
 
+        // put the saved answers back when the page opens
+        function restoreAnswers(){
+            let savedStatus = localStorage.getItem("status-" + scenario.id);
+            let savedType = localStorage.getItem("type-" + scenario.id);
+            let savedCues = localStorage.getItem("cues-" + scenario.id);
+            let savedStep = localStorage.getItem("step-" + scenario.id);
+
+            // if not saved yet then leave the form empty
+            if (savedStatus === null) {
+                return;
+            }
+
+            if (savedCues === null) {
+                savedCues = "";
+            }
+
+            // 1. tick the saved Suspicious / Routine
+            let typeList = document.getElementsByName("type");
+            for (let i = 0; i < typeList.length; i++) {
+                if (typeList[i].value === savedType) {
+                    typeList[i].checked = true;
+                }
+            }
+
+            // 2. tick the saved cues
+            let cueList = document.getElementsByName("cue");
+            for (let i = 0; i < cueList.length; i++) {
+                if (savedCueList.includes(cueList[i].value)) {
+                    cueList[i].checked = true;
+                }
+            }
+
+            // 3. tick the saved next step
+            let stepList = document.getElementsByName("step");
+            for (let i = 0; i < stepList.length; i++) {
+                if (stepList[i].value === savedStep) {
+                    stepList[i].checked = true;
+                }
+            }
+
+            // 4. submitted = mark again, show feedback and lock. Draft = just show the status
+            if (savedStatus === "submitted") {
+                submitAnswer();
+                window.scrollTo(0, 0);
+            } else {
+                document.getElementById("status").innerHTML = "Status: Draft saved";
+            }
+        }
+
         function changeTheme() {
             let choice = document.getElementById("theme").value;
 
-            if (choice === "Dark") {
+            if (choice === "dark") {
                 document.body.className = "dark";
             } else {
+                document.body.className = "";
+            }
+
+            //localStorage for chosen theme
+            localStorage.setItem("csl-theme", choice);
+        }
+
+        function loadTheme() {
+            let saved = localStorage.getItem("csl-theme");
+
+            if (saved === "dark") {
+                document.getElementById("theme").value = "dark";
+                document.body.className = "dark"
+            } else {
+                document.getElementById("theme").value = "light";
                 document.body.className = "";
             }
         }
 
         renderScenario();
+        loadTheme();
+        restoreAnswers();
     </script>
 </body>
 </html>
