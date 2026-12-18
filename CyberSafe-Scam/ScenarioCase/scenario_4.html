@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberSafe Lab | Redelivery fee for a held parcel</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+        <style>
+          /*Theme Colours*/
+          :root {
+          --bg: #f4f4f7; --surface: #ffffff; --text: #1c1b22; --muted: #6b6a75;
+          --brand: #5b2a8c; --brand-hover: #491f73; --on-brand: #ffffff;
+          --tint: #ece4f7; --border: #d3d1da; --warn-bg: #fff4cf; --warn-border: #e8cf6a;
+          --focus: #1a5fd0; --error: #a8071a; --ok: #1a6b2f;
+          --font: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        [data-theme="dark"] {
+          --bg: #16151b; --surface: #1f1e26; --text: #f1f0f5; --muted: #a9a7b4;
+          --brand: #b995e8; --brand-hover: #cdb1f2; --on-brand: #1a1224;
+          --tint: #2a2438; --border: #3d3b49; --warn-bg: #33290f; --warn-border: #7a6420;
+          --focus: #7db0ff; --error: #ff9b9b; --ok: #7be09a;
+        }
+        [data-theme="contrast"] {
+          --bg: #ffffff; --surface: #ffffff; --text: #000000; --muted: #222222;
+          --brand: #3a0f66; --brand-hover: #000000; --on-brand: #ffffff;
+          --tint: #ffffff; --border: #000000; --warn-bg: #ffffff; --warn-border: #000000;
+          --focus: #0000ee; --error: #8a0000; --ok: #005a1f;
+        }
+
+        /* Base styles: box sizing, page background/text, links and keyboard focus ring */
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.45; }
+        a { color: inherit; }
+        :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+        /* Skip link */
+        .skip-link { position: absolute; left: -9999px; top: 8px; z-index: 20; padding: 8px 12px;
+          background: var(--surface); color: var(--brand); border: 2px solid var(--brand); }
+        .skip-link:focus { left: 8px; }
+
+        /* Header*/
+        .site-header { background: var(--surface); border: 1px solid var(--border); border-left: 0; border-right: 0; }
+        .header-inner { display: flex; align-items: center; gap: 28px; min-height: 128px; padding: 0 47px; flex-wrap: wrap; }
+        .brand { color: var(--brand); font-weight: 600; font-size: 1.1rem; text-decoration: none; }
+        .nav-list { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+        .nav-list a { text-decoration: none; font-size: 0.95rem; padding: 4px 0; }
+        .nav-list a:hover { text-decoration: underline; }
+        .nav-list a[aria-current="page"] { color: var(--brand); text-decoration: underline; text-underline-offset: 4px; }
+        .theme-picker { margin-left: auto; position: relative; }
+        .theme-btn { font: inherit; font-size: 0.95rem; color: var(--text); background: var(--surface);
+          border: 1px solid var(--text); border-radius: 4px; padding: 10px 14px; cursor: pointer; }
+        .theme-btn:hover { background: var(--tint); }
+        .chev { margin-left: 4px; font-size: 0.8rem; }
+        .theme-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 10; min-width: 100%;
+          list-style: none; margin: 0; padding: 4px; background: var(--surface);
+          border: 1px solid var(--border); border-radius: 4px; box-shadow: 0 6px 18px rgba(0,0,0,.15); }
+        .theme-menu[hidden] { display: none; }
+        .theme-menu button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: var(--text);
+          background: none; border: 0; padding: 8px 12px; cursor: pointer; border-radius: 3px; white-space: nowrap; }
+        .theme-menu button:hover { background: var(--tint); }
+        .theme-menu button[aria-checked="true"] { font-weight: 600; color: var(--brand); }
+        .theme-menu button[aria-checked="true"]::after { content: " \2713"; }
+
+        /* Main content area, page title row and the message card */
+        main { padding: 40px 47px 32px; max-width: 1312px; margin: 0 auto; outline: none; }
+        .back { color: var(--brand); font-size: 0.8rem; }
+        .title-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 22px 0 22px; }
+        h1 { font-size: 2rem; line-height: 1.15; margin: 0; font-weight: 700; }
+        .badge { background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 999px;
+          padding: 3px 10px; font-size: 0.68rem; font-weight: 600; }
+        .sid { font-size: 0.85rem; color: var(--muted); }
+
+        /* [BOOTSTRAP 2] Two columns with Bootstrap Grid (row + col-md-6).*/
+        .layout { --bs-gutter-x: 26px; --bs-gutter-y: 26px; margin-bottom: 28px; }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 18px 20px; }
+        .msg-label { margin: 0 0 12px; font-size: 0.72rem; color: var(--muted); }
+        .meta { margin: 0 0 8px; font-size: 0.85rem; }
+        .card hr { border: 0; border-top: 1px solid var(--border); margin: 12px 0; }
+        .body { margin: 0 0 14px; font-size: 1.02rem; line-height: 1.5; }
+        .inert { margin: 0; padding: 8px 10px; background: var(--bg); border: 1px solid var(--border);
+          border-radius: 4px; font-size: 0.72rem; color: var(--muted); }
+
+          /* Answer form: status line, one fieldset card per question, custom radio/checkbox look, error text */ 
+        .status { margin: 0 0 12px; font-size: 0.85rem; }
+        fieldset { min-width: 0; margin: 0 0 14px; padding: 14px 14px 8px; background: var(--surface);
+          border: 1px solid var(--border); border-radius: 8px; }
+        legend { float: left; width: 100%; padding: 0; margin: 0 0 6px; font-size: 0.95rem; font-weight: 600; }
+        legend + * { clear: both; }
+        /* Answer options: native radio/checkbox, coloured with accent-color */
+        .opt { display: flex; align-items: center; gap: 10px; padding: 3px 0; font-size: .85rem; cursor: pointer; }
+        .opt input { width: 16px; height: 16px; margin: 0; accent-color: var(--text); flex: none; }
+        .opt input:disabled + span { opacity: .75; }   /* text looks lighter after the form is locked */
+        .error { margin: 6px 0 8px; font-size: 0.72rem; font-weight: 700; color: var(--error); }
+        .error[hidden] { display: none; }
+
+        /* Main purple button (also used for links that must look like buttons) */
+        .btn-primary { display: inline-block; font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+          text-decoration: none; background: var(--brand); color: var(--on-brand); border: 2px solid var(--brand);
+          border-radius: 4px; padding: 14px 20px; }
+        .btn-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
+        #submit-btn[hidden], #after[hidden] { display: none; }
+        #after { margin: 0; }
+
+        /* [BOOTSTRAP 3] */
+        .card { display: block; color: var(--text); }
+        .card hr { opacity: 1; }
+        .badge { color: var(--text); line-height: 1.45; white-space: normal; }
+
+        /* Feedback Section*/
+        #feedback { margin: 0 0 28px; }
+        #feedback[hidden], #next-btn[hidden] { display: none; }
+        #feedback h2 { margin: 0 0 8px; font-size: 1.3rem; font-weight: 700; }
+        #feedback h2:focus { outline: none; }                        /* heading gets focus after submit (screen readers) */
+        #score-text { margin: 0 0 10px; font-size: 0.95rem; font-weight: 600; }
+        #feedback-list { margin: 0; padding-left: 22px; }            /* one <li> per question: Correct / Not correct */
+        #feedback-list li { margin: 8px 0; line-height: 1.45; font-size: 0.95rem; }
+        .good { color: var(--ok); font-weight: 700; }                /* "Correct." */
+        .bad { color: var(--error); font-weight: 700; }              /* "Not correct." */
+        .source { margin: 14px 0 0; font-size: 0.78rem; color: var(--muted); }
+        .source a { color: var(--brand); }
+        .fb-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+        .btn-outline-brand { background: var(--surface); color: var(--text); border: 2px solid var(--text); }  /* used together with .btn-primary */
+        .btn-outline-brand:hover { background: var(--tint); border-color: var(--text); color: var(--text); }
+
+        /*Info Box*/
+        .rules { margin: 0; padding: 12px; font-size: 0.8rem; background: var(--warn-bg);
+          border: 1px solid var(--warn-border); border-radius: 4px; }
+        .site-footer { background: var(--tint); padding: 18px 47px; font-size: 0.78rem; color: var(--muted); }
+        .site-footer p { margin: 0; }
+
+        @media (max-width: 900px) {
+          .layout > .col-md-6 { width: 100%; }  /* [BOOTSTRAP 4] kekalkan breakpoint 900px asal */
+          .header-inner { min-height: 0; padding: 20px 24px; }
+          main, .site-footer { padding-left: 24px; padding-right: 24px; }
+          h1 { font-size: 1.6rem; }
+        }
+
+
+        </style>
+
+        
+
+</head>
+<body>
+  <!--Skip Link : let keyboard user jump straight to main content-->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!--Header: logo, main navigation and theme picker-->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">CyberSafe Lab</a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="/CyberSafe-Scam/HomePage/Home.html">Home</a></li>
+          <li><a href="/CyberSafe-Scam/ScenarioLibrary/index.html" aria-current="page">Library</a></li>
+          <li><a href="/CyberSafe-Scam/ProgressPage/progress.html">My Progress</a></li>
+          <li><a href="/CyberSafe-Scam/AboutPage/about.html">About and Help</a></li>
+        </ul>
+      </nav>
+      <!--Theme picker: button opens a menu (Light / Dark / High contrast).-->
+      <div class="theme-picker">
+        <button id="theme-btn" class="theme-btn" type="button" aria-haspopup="true"
+              aria-expanded="false" aria-controls="theme-menu" onclick="toggleMenu()">
+              Theme: <span id="theme-label">Light</span> <span aria-hidden="true" class="chev">v</span>
+
+            </button>
+            <ul id="theme-menu" class="theme-menu" role="menu" hidden>
+              <li role="none"><button id="th-light" role="menuitemradio" aria-checked="true" type="button" onclick="chooseTheme('light')">Light</button></li>
+              <li role="none"><button id="th-dark" role="menuitemradio" aria-checked="false" type="button" onclick="chooseTheme('dark')">Dark</button></li>
+              <li role="none"><button id="th-contrast" role="menuitemradio" aria-checked="false" type="button" onclick="chooseTheme('contrast')">High contrast</button></li>
+            </ul>
+      </div>
+    </div>
+  </header>
+
+  <!--Main content: back link, title row, the message + answer  form, feedback and the info box-->
+  <main id="main" tabindex="-1">
+    <a class="back" href="/CyberSafe-Scam/ScenarioLibrary/index.html">&lt; Back to Library</a>
+
+    <!--Title row : scenario title (filled by render()), TRAINING EXAMPLE-->
+    <div class="title-row">
+      <h1 id="title">Redelivery fee for a held parcel</h1>
+      <span class="badge">TRAINING EXAMPLE</span>
+      <span class="sid" id="sid">Scenario S003 of 6</span>
+    </div>
+
+    <!--Two column layout (Bootstrap grid): LEFT = message to analyse, RIGHT = answer form-->
+    <div class="layout row align-items-start">
+      <div class="col-md-6">
+        <section class="card" aria-labelledby="msg-label">
+          <p class="msg-label" id="msg-label">MESSAGE (display only)</p>
+          <p class="meta"><strong>From:</strong> <span id="from"></span></p>
+          <p class="meta"><strong>Context:</strong> <span id="context"></span></p>
+          <p class="meta"><strong>Subject:</strong> <span id="subject"></span></p>
+          <hr>
+          <p class="body" id="body"></p>
+          <p class="inert" id="note"></p>
+        </section>
+      </div>
+
+      <div class="col-md-6">
+        <p class="status" id="status" role="status" aria-live="polite">Status: No draft yet</p>
+
+        <!--Form: Pressing submit runs submitAnswer(), which validates the required questions-->
+        <form onsubmit="return submitAnswer()">
+          <!--Question 1 : Suspicious or Routine-->
+          <fieldset aria-describedby="err-cls">
+            <legend>1. Is this message Suspicious or Routine? (required)</legend>
+            <div>
+              <label class="opt"><input type="radio" name="cls" value="Suspicious" onchange="saveDraft()"><span>Suspicious</span></label>
+              <label class="opt"><input type="radio" name="cls" value="Routine" onchange="saveDraft()"><span>Routine</span></label>
+              <p class="error" id="err-cls" hidden>Error: Choose Suspicious or Routine before submitting.</p>
+
+
+            </div>
+          </fieldset>
+
+          <!--Question 2 : cue checkboxes are created by render()-->
+          <fieldset>
+            <legend>2. Which cues do you notice? (optional: none is a valid answer)</legend>
+            <div id="cue-list"></div>
+          </fieldset>
+
+          <!-- Best next step-->
+          <fieldset aria-describedby="err-action">
+            <legend>3. What is the best next step? (required)</legend>
+            <div>
+              <div id="action-list"></div>
+              <p class="error" id="err-action" hidden>Error: Choose one next step before submitting.</p>
+
+            </div>
+          </fieldset>
+
+          <!--Submit button-->
+          <button class="btn-primary" id="submit-btn" type="submit">Submit answer</button>
+  
+        </form>
+      </div>
+    </div>
+
+    <!--Feedback section. Hidden until the learner submits.-->
+    <section class="card" id="feedback" aria-labelledby="feedback-title" hidden>
+      <h2 id="feedback-title" tabindex="-1">Feedback</h2>
+      <p id="score-text"></p>
+      <ol id="feedback-list"></ol>
+      
+
+      <!-- CHANGE PATH HERE: NIST source link. Currently points to the nist.gov homepage, replace with the exact guidance page if needed -->
+      <p class="source">Source: <a href="https://www.nist.gov/">NIST phishing guidance (link text)</a></p>
+
+      <div class="fb-buttons">
+        <!-- CHANGE PATH HERE: next scenario page (S002 -> Scenario2.html). On the last scenario (S012) delete this link -->
+        <a class="btn-primary" id="next-btn" href="scenario_5.html">Next scenario</a>
+
+        <!-- CHANGE PATH HERE: Library page -->
+        <a class="btn-primary btn-outline-brand" href="/CyberSafe-Scam/ScenarioLibrary/index.html">Back to Library</a>
+
+        <!-- CHANGE PATH HERE: My Progress page -->
+        <a class="btn-primary btn-outline-brand" href="/CyberSafe-Scam/ProgressPage/progress.html">My Progress</a>
+      </div>
+    </section>
+
+    <!--Info box: explains how draft, submit and feedback work-->
+    <p class="rules">Choices save automatically as a Draft (announced politely, no score yet). Submit blocked if required choices are missing, draft kept. After submit the form locks and links to feedback. Golden Rules: 8 message and choices side by side, 5 error prevention, 3 informative feedback, 6 change draft freely.</p>
+  </main>
+
+  <footer class="site-footer">
+    <p>Training exercise only. All messages are fictional. This is a rule-based educational exercise, not a real scam detector or an official reporting service.</p>
+
+  </footer>
+
+  <script>
+    //Total number of scenario
+    const TOTAL = 6;
+    const INDEX = 2;
+
+    //Scenario data
+    const s = {
+      "id": "S003",
+      "title": "Redelivery fee for a held parcel",
+      "from": "ShopeeParcel Notice &lt;notice@shopeeparcel-track.example.org&gt;",
+      "context": "You are not expecting a parcel.",
+      "subject": "Parcel MY-48201 on hold",
+      "body": "Your parcel MY-48201 could not be delivered. Pay a RM4.90 re-delivery fee within 24 hours at http://shopeeparcel-track.example.org/pay or it will be returned. Card details are required.",
+      "note": "Sample link shown as plain text. It cannot be opened or clicked.",
+      "answer": "Suspicious",
+      "whyType": "You were not expecting a parcel, and the message pushes you to pay through a link, so it is suspicious.",
+      "cues": [
+            "Asks for payment and card details through a link",
+            "Deadline pressure (24 hours)",
+            "Includes a tracking number",
+            "Mentions redelivery"
+      ],
+      "correctCues": "AB",
+      "whyCues": "The real warning signs are A (payment and card details through a link) and B (a 24-hour deadline). A tracking number and the word redelivery can appear in genuine notices, so C and D are not warning signs on their own.",
+      "actions": [
+            "Pay the small fee to be safe",
+            "Check the parcel in the courier’s official app or website that you open yourself",
+            "Forward the message and link to your group chat"
+      ],
+      "correctAction": 1,
+      "whyStep": "Opening the courier’s official app or website yourself avoids the link. Paying the fee or forwarding the link would spread the risk."
+};
+    const key = 'csl-s' + INDEX + '-';
+
+
+    //Fills the page with the current scenario
+    function render() {
+      document.title = 'CyberSafe Lab | ' + s.title;
+      document.getElementById('title').innerHTML = s.title;
+      document.getElementById('sid').innerHTML = 'Scenario ' + s.id + ' of ' + TOTAL;
+      document.getElementById('from').innerHTML = s.from;
+      document.getElementById('context').innerHTML = s.context;
+      document.getElementById('subject').innerHTML = s.subject;
+      document.getElementById('body').innerHTML = s.body;
+      document.getElementById('note').innerHTML = s.note;
+
+      const letters = ["A", "B", "C", "D"];
+      let cueHtml = "";
+      for (let i = 0; i < s.cues.length; i++) {
+        cueHtml += '<label class="opt"><input type="checkbox" name="cue" value="' + letters[i] +
+          '" onchange="saveDraft()"><span>' + letters[i] + '&nbsp;&nbsp;' + s.cues[i] + '</span></label>';
+      }
+      document.getElementById('cue-list').innerHTML = cueHtml;
+
+      let actionHtml = "";
+      for (let i = 0; i < s.actions.length; i++) {
+        actionHtml += '<label class="opt"><input type="radio" name="action" value="' + i +
+          '" onchange="saveDraft()"><span>' + s.actions[i] + '</span></label>';
+      }
+      document.getElementById('action-list').innerHTML = actionHtml;
+    }
+
+    //Returns the value of the selected radio button in a group
+    function getRadio(name) {
+      const list = document.getElementsByName(name);
+      for (let i = 0; i < list.length; i++) {
+        if (list[i].checked) { return list[i].value; }
+      }
+      return "";
+    }
+
+    //Selects the radio button that matches "value".
+  function setRadio(name, value) {
+    const list = document.getElementsByName(name);
+    for (let i = 0; i < list.length; i++) {
+    list[i].checked = (list[i].value === value);
+    }
+  }
+
+  //Return the ticked cues as one string of letters
+  function getCues() {
+    const list = document.getElementsByName('cue');
+    let out = "";
+    for (let i = 0; i < list.length; i++) {
+      if (list[i].checked) { out += list[i].value; }
+    }
+    return out.split("").sort().join("");
+  }
+
+  //Ticks the cue checkboxes whose letters appear in "text"
+  function setCues(text) {
+    const list = document.getElementsByName('cue');
+    for (let i = 0; i < list.length; i++) {
+      list[i].checked = text.includes(list[i].value);
+    }
+  }
+
+  function syncStatus(state) {
+    try {
+      const st = JSON.parse(localStorage.getItem('csl-status')) || {};
+      st[s.id] = state;
+      localStorage.setItem('csl-status', JSON.stringify(st));
+    } catch (e) {}
+  }
+
+
+    //Saves the current choices to localStorage as a draft and hide old error message.
+    function saveDraft() {
+      localStorage.setItem(key + 'cls', getRadio('cls'));
+      localStorage.setItem(key + 'cues', getCues());
+      localStorage.setItem(key + 'action', getRadio('action'));
+      if (localStorage.getItem(key + 'done') !== 'yes') { syncStatus('draft'); }
+      document.getElementById('err-cls').hidden = true;
+      document.getElementById('err-action').hidden = true;
+      document.getElementById('status').innerHTML = 'Status: Draft saved';
+    }
+
+    //Locks the form after submit: disables all inputs, hides submit abd shows the feedback section
+    function lockForm() {
+      const names = ['cls', 'cue', 'action'];
+      for (let n = 0; n < names.length; n++) {
+        const list = document.getElementsByName(names[n]);
+        for (let i = 0; i < list.length; i++) { list[i].disabled = true; }
+      }
+      document.getElementById('submit-btn').hidden = true;
+      document.getElementById('status').innerHTML = 'Status: Submitted (locked)';
+      showFeedback();
+
+    }
+
+    //Runs on Submit. Blocks submit if a required question is empty
+    function submitAnswer() {
+      let ok = true;
+      if (getRadio('cls') === "") {
+        document.getElementById('err-cls').hidden = false;
+        ok = false;
+      }
+      if (getRadio('action') === "") {
+        document.getElementById('err-action').hidden = false;
+        ok = false;
+      }
+      if (!ok) {
+        document.getElementById('status').innerHTML = 'Status: Submit blocked. Required choices are missing. Draft kept.';
+        return false;
+      }
+      saveDraft();
+      if (localStorage.getItem(key + 'done') !== 'yes') {
+        const done = Number(localStorage.getItem('csl-done')) || 0;
+        localStorage.setItem('csl-done', done + 1);
+        localStorage.setItem(key + 'done', 'yes');
+      }
+      localStorage.setItem('csl-current', INDEX);
+      syncStatus('submitted');
+      lockForm();
+      const fbTitle = document.getElementById('feedback-title');   // move focus to the Feedback heading (screen readers)
+      fbTitle.focus();
+      fbTitle.scrollIntoView({ behavior: 'smooth' });
+      return false;
+    }
+
+    //Feedback. Build the feedback after submit Scoring: Suspicious/Routine 4 pts, cues 4 pts, next step 2 pts = 10 pts.
+    function showFeedback() {
+      const letters = ["A", "B", "C", "D"];
+      const typeChoice = getRadio('cls');
+      const cueChoice = getCues();            // e.g. "AB" ("" if no cue was ticked)
+      const actionChoice = getRadio('action');
+      let score = 0;
+      let items = "";
+
+      // Part 1: Suspicious or Routine
+      if (typeChoice === s.answer) {
+        score += 4;
+        items += '<li><strong>Suspicious or Routine:</strong> <span class="good">Correct (+4 pts).</span> This message is ' + s.answer + '. ' + s.whyType + '</li>';
+      } else {
+        items += '<li><strong>Suspicious or Routine:</strong> <span class="bad">Not correct (0 pts).</span> The correct answer is ' + s.answer + '. ' + s.whyType + '</li>';
+      }
+
+      // Part 2: cues (the ticked letters must match the correct letters exactly; "none" is a valid answer)
+      let cueSentence = "None of these cues applies to this message.";
+      if (s.correctCues !== "") {
+        const parts = [];
+        for (let i = 0; i < s.correctCues.length; i++) {
+          const letter = s.correctCues.charAt(i);
+          parts.push(letter + " (" + s.cues[letters.indexOf(letter)] + ")");
+        }
+        cueSentence = "The cues that matter here: " + parts.join(", ") + ".";
+      }
+      if (cueChoice === s.correctCues) {
+        score += 4;
+        items += '<li><strong>Cues:</strong> <span class="good">Correct (+4 pts).</span> ' + cueSentence + ' ' + s.whyCues + '</li>';
+      } else {
+        items += '<li><strong>Cues:</strong> <span class="bad">Not correct (0 pts).</span> ' + cueSentence + ' ' + s.whyCues + '</li>';
+      }
+
+      // Part 3: best next step
+      if (Number(actionChoice) === s.correctAction) {
+        score += 2;
+        items += '<li><strong>Next step:</strong> <span class="good">Correct (+2 pts).</span> ' + s.actions[s.correctAction] + '. ' + s.whyStep + '</li>';
+      } else {
+        items += '<li><strong>Next step:</strong> <span class="bad">Not correct (0 pts).</span> The best step is: ' + s.actions[s.correctAction] + '. ' + s.whyStep + '</li>';
+      }
+
+      document.getElementById('score-text').innerHTML = 'Your practice score: ' + score + ' of 10 points (this describes your practice in this case only)';
+      document.getElementById('feedback-list').innerHTML = items;
+      document.getElementById('feedback').hidden = false;
+
+      // Save the score so the Progress page can use it
+      try {
+      const scores = JSON.parse(localStorage.getItem('csl-scores')) || {};
+      scores[s.id] = score;
+      localStorage.setItem('csl-scores', JSON.stringify(scores));
+        } catch (e) {}
+      }
+
+    
+    // Applies a theme (light / dark / contrast)
+    function applyTheme(theme) {
+    const names = { light: 'Light', dark: 'Dark', contrast: 'High contrast' };
+    const ids = ['light', 'dark', 'contrast'];
+    document.documentElement.setAttribute('data-theme', theme);
+    document.getElementById('theme-label').innerHTML = names[theme];
+    for (let i = 0; i < ids.length; i++) {
+      document.getElementById('th-' + ids[i]).setAttribute('aria-checked', ids[i] === theme);
+    }
+    localStorage.setItem('csl-theme', theme);
+    }
+
+    //Open or closes the theme menu 
+    function toggleMenu() {
+      const menu = document.getElementById('theme-menu');
+      menu.hidden = !menu.hidden;
+      document.getElementById('theme-btn').setAttribute('aria-expanded', !menu.hidden);
+    }
+
+    //Picks a theme from the menu
+    function chooseTheme(theme) {
+      applyTheme(theme);
+      toggleMenu();
+      document.getElementById('theme-btn').focus();
+    }
+
+    // ---------- Start ----------
+    // On page load : apply saved theme, render the scenario, restored a saved draft.
+    applyTheme(localStorage.getItem('csl-theme') || 'light');
+    render();
+    if (localStorage.getItem(key + 'cls') !== null) {
+      setRadio('cls', localStorage.getItem(key + 'cls'));
+      setCues(localStorage.getItem(key + 'cues') || "");
+      setRadio('action', localStorage.getItem(key + 'action') || "");
+      document.getElementById('status').innerHTML = 'Status: Draft saved';
+    }
+    if (localStorage.getItem(key + 'done') === 'yes') { lockForm(); }
+  </script>
+</body>
+</html>

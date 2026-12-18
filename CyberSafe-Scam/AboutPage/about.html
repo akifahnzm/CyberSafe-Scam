@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberSafe Lab | About and Help</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <style>
+    :root {
+      --bg: #f4f4f7; --surface: #ffffff; --text: #1c1b22; --muted: #6b6a75;
+      --brand: #5b2a8c; --brand-hover: #491f73; --on-brand: #ffffff;
+      --tint: #ece4f7; --border: #d3d1da; --warn-bg: #fff4cf; --warn-border: #e8cf6a;
+      --focus: #1a5fd0; --error: #a8071a;
+      --font: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #16151b; --surface: #1f1e26; --text: #f1f0f5; --muted: #a9a7b4;
+      --brand: #b995e8; --brand-hover: #cdb1f2; --on-brand: #1a1224;
+      --tint: #2a2438; --border: #3d3b49; --warn-bg: #33290f; --warn-border: #7a6420;
+      --focus: #7db0ff; --error: #ff9b9b;
+    }
+    [data-theme="contrast"] {
+      --bg: #ffffff; --surface: #ffffff; --text: #000000; --muted: #222222;
+      --brand: #3a0f66; --brand-hover: #000000; --on-brand: #ffffff;
+      --tint: #ffffff; --border: #000000; --warn-bg: #ffffff; --warn-border: #000000;
+      --focus: #0000ee; --error: #8a0000;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.45; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+    /* Bar Ungu Paling Atas */
+    .skip-bar {
+      background: var(--tint);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 47px;
+      font-size: 0.72rem;
+      color: var(--brand);
+    }
+    .skip-link {
+      color: var(--brand);
+      text-decoration: underline;
+      margin-right: 8px;
+    }
+    .skip-hint {
+      color: var(--brand);
+    }
+
+    /* Header */
+    .site-header { background: var(--surface); border: 1px solid var(--border); border-left: 0; border-right: 0; }
+    .header-inner { display: flex; align-items: center; gap: 28px; min-height: 128px; padding: 0 47px; flex-wrap: wrap; }
+    .brand { color: var(--brand); font-weight: 600; font-size: 1.1rem; text-decoration: none; }
+    .nav-list { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+    .nav-list a { text-decoration: none; font-size: 0.95rem; padding: 4px 0; }
+    .nav-list a:hover { text-decoration: underline; }
+    .nav-list a[aria-current="page"] { color: var(--brand); text-decoration: underline; text-underline-offset: 4px; }
+    .theme-picker { margin-left: auto; position: relative; }
+    .theme-btn { font: inherit; font-size: 0.95rem; color: var(--text); background: var(--surface);
+      border: 1px solid var(--text); border-radius: 4px; padding: 10px 14px; cursor: pointer; }
+    .theme-btn:hover { background: var(--tint); }
+    .chev { margin-left: 4px; font-size: 0.8rem; }
+    .theme-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 10; min-width: 100%;
+      list-style: none; margin: 0; padding: 4px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 4px; box-shadow: 0 6px 18px rgba(0,0,0,.15); }
+    .theme-menu[hidden] { display: none; }
+    .theme-menu button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: var(--text);
+      background: none; border: 0; padding: 8px 12px; cursor: pointer; border-radius: 3px; white-space: nowrap; }
+    .theme-menu button:hover { background: var(--tint); }
+    .theme-menu button[aria-checked="true"] { font-weight: 600; color: var(--brand); }
+    .theme-menu button[aria-checked="true"]::after { content: " \2713"; }
+
+    /* Bar Makluman Ungu di bawah Header */
+    .disclaimer-bar {
+      background: var(--tint);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 47px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .disclaimer-bar p { margin: 0; max-width: 1218px; margin-inline: auto; }
+
+    /* Main */
+    main { padding: 40px 47px 48px; max-width: 1312px; margin: 0 auto; outline: none; }
+    h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 22px; font-weight: 700; }
+
+    /* Kad Maklumat */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      display: block;
+      color: var(--text);
+    }
+    .card h2 { font-size: 1.05rem; font-weight: 700; margin: 0 0 8px; }
+    .card p { font-size: 0.88rem; margin: 0; line-height: 1.5; }
+
+    /* Jadual Team Members */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-top: 12px;
+      overflow: hidden;
+    }
+    .table {
+      --bs-table-color: var(--text);
+      --bs-table-bg: transparent;
+      --bs-table-border-color: var(--border);
+      min-width: 580px;
+      margin: 0;
+      table-layout: fixed;
+      font-size: 0.85rem;
+    }
+    .table > thead { --bs-table-bg: var(--tint); }
+    .table > :not(caption) > * > * {
+      padding: 11px 16px;
+      border: 1px solid var(--border);
+    }
+    .table th { font-weight: 700; }
+
+    .table thead tr th:first-child,
+    .table tbody tr td:first-child { border-left: 0; }
+    .table thead tr th:last-child,
+    .table tbody tr td:last-child { border-right: 0; }
+    .table thead tr:first-child th { border-top: 0; }
+    .table tbody tr:last-child td { border-bottom: 0; }
+
+    @media (max-width: 900px) {
+      .skip-bar { padding-left: 24px; padding-right: 24px; }
+      .header-inner { min-height: 0; padding: 20px 24px; }
+      main, .disclaimer-bar { padding-left: 24px; padding-right: 24px; }
+      h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+ <!-- <div class="skip-bar">
+    <a class="skip-link" href="#main">[Skip to main content]</a>
+    <span class="skip-hint">(visible on keyboard focus)</span>
+  </div> -->
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/CyberSafe-Scam/HomePage/Home.html">CyberSafe Lab</a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="/CyberSafe-Scam/HomePage/Home.html">Home</a></li>
+          <li><a href="/CyberSafe-Scam/ScenarioLibrary/index.html">Library</a></li>
+          <li><a href="/CyberSafe-Scam/ProgressPage/progress.html">My Progress</a></li>
+          <li><a href="/CyberSafe-Scam/AboutPage/about.html" aria-current="page">About and Help</a></li>
+        </ul>
+      </nav>
+      <div class="theme-picker">
+        <button id="theme-btn" class="theme-btn" type="button" aria-haspopup="true"
+                aria-expanded="false" aria-controls="theme-menu" onclick="toggleMenu()">
+          Theme: <span id="theme-label">Light</span> <span aria-hidden="true" class="chev">v</span>
+        </button>
+        <ul id="theme-menu" class="theme-menu" role="menu" hidden>
+          <li role="none"><button id="th-light" role="menuitemradio" aria-checked="true" type="button" onclick="chooseTheme('light')">Light</button></li>
+          <li role="none"><button id="th-dark" role="menuitemradio" aria-checked="false" type="button" onclick="chooseTheme('dark')">Dark</button></li>
+          <li role="none"><button id="th-contrast" role="menuitemradio" aria-checked="false" type="button" onclick="chooseTheme('contrast')">High contrast</button></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- <div class="disclaimer-bar">
+    <p>Training exercise only. All messages are fictional. This is a rule-based educational exercise, not a real scam detector or an official reporting service.</p>
+  </div> -->
+
+  <main id="main" tabindex="-1">
+    <h1>About and Help</h1>
+
+    <section class="card">
+      <h2>How to use this lab</h2>
+      <p>1. Open a scenario from the Library. 2. Choose Suspicious or Routine, tick any cues you notice and pick a next step. 3. Submit to see your score and the explanation.</p>
+    </section>
+
+    <section class="card">
+      <h2>How scoring works</h2>
+      <p>Each scenario is worth 10 points: 4 for the correct classification, 4 for matching the exact set of cues (no partial marks) and 2 for the correct next step. Percentage = points earned / (submitted scenarios x 10).</p>
+    </section>
+
+    <section class="card">
+      <h2>Practice limitations</h2>
+      <p>This is a rule-based educational exercise using fictional messages. It is not a real scam detector or an official reporting service. Progress is saved in this browser only and may be lost if you clear site data.</p>
+    </section>
+
+    <section class="card">
+      <h2>Team members and contributions</h2>
+      <div class="table-wrap table-responsive">
+        <table class="table">
+          <caption class="visually-hidden">Team members and contributions</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="width: 22%;">Name</th>
+              <th scope="col" style="width: 18%;">Student ID</th>
+              <th scope="col" style="width: 24%;">Role</th>
+              <th scope="col" style="width: 36%;">Contribution</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Zulaikha</td>
+              <td>2026139113</td>
+              <td>Developer</td>
+              <td>Do About and Help page and 2 Scenario case</td>
+            </tr>
+            <tr>
+              <td>Nurakifah</td>
+              <td>2026131979</td>
+              <td>Developer</td>
+              <td>Do the Home page and 2 Scenario case</td>
+            </tr>
+            <tr>
+              <td>Naufal Amzari</td>
+              <td>2026120125</td>
+              <td>Developer </td>
+              <td>Do the Progress page and 1 scenario case</td>
+            </tr>
+            <tr>
+              <td>Naufal Sahidan</td>
+              <td>2026124709</td>
+              <td>Developer </td>
+              <td>Do the Library Case page and 1 scenario case</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Credits, versions and sources</h2>
+      <p><strong>Framework and versions:</strong> HTML5, CSS3, Vanilla JavaScript (ES6+), and Bootstrap v5.3.3. <strong>Content sources:</strong> NIST Phishing Guidance, CISA (Cybersecurity and Infrastructure Security Agency), and FTC (Federal Trade Commission) Consumer Advice. <strong>Permitted AI assistance:</strong> Used for code debugging, Bootstrap responsive layout refinement, and grammar/copywriting review.</p>
+    </section>
+  </main>
+
+  <div class="disclaimer-bar">
+    <p>Training exercise only. All messages are fictional. This is a rule-based educational exercise, not a real scam detector or an official reporting service.</p>
+  </div> 
+
+  <script>
+    function applyTheme(theme) {
+      const names = { light: 'Light', dark: 'Dark', contrast: 'High contrast' };
+      const ids = ['light', 'dark', 'contrast'];
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('theme-label').innerHTML = names[theme];
+      for (let i = 0; i < ids.length; i++) {
+        document.getElementById('th-' + ids[i]).setAttribute('aria-checked', ids[i] === theme);
+      }
+      localStorage.setItem('csl-theme', theme);
+    }
+
+    function toggleMenu() {
+      const menu = document.getElementById('theme-menu');
+      menu.hidden = !menu.hidden;
+      document.getElementById('theme-btn').setAttribute('aria-expanded', !menu.hidden);
+    }
+
+    function chooseTheme(theme) {
+      applyTheme(theme);
+      toggleMenu();
+      document.getElementById('theme-btn').focus();
+    }
+
+    document.addEventListener('click', function (e) {
+      const menu = document.getElementById('theme-menu');
+      const btn = document.getElementById('theme-btn');
+      if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    applyTheme(localStorage.getItem('csl-theme') || 'light');
+  </script>
+</body>
+</html>
